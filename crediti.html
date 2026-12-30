@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Crediti Serata quiz</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0;padding:24px 4vw;background:#7a1030;color:#fff0e4;font:16px/1.4 Nunito,Arial,sans-serif}h1{color:#ffd23f;margin:0 0 8px}a{color:#ffd23f}#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:20px}figure{margin:0;background:#560a21;border-radius:10px;overflow:hidden}img{width:100%;height:150px;object-fit:cover;display:block}figcaption{padding:8px 10px;font-size:14px;overflow-wrap:anywhere}</style></head>
+<body><h1>Crediti</h1><p><a href="./">Torna al gioco</a>. Attenzione: qui sotto si vedono le risposte.</p>
+<p>Foto da Wikimedia Commons, con autore e licenza di ciascuna. Bandiere: flag-icons (licenza MIT). Sagome dei Paesi: Natural Earth. Nel gioco le foto vengono mostrate a quadretti e ridimensionate.</p><p id="s"></p><div id="g"></div>
+<script src="media.js"></script><script>
+{const g=document.getElementById('g'),L=[].concat(...Object.values(FOTO)),norm=s=>s.replace(/_/g,' ');let bad=[];
+const el=L.map(x=>{const f=document.createElement('figure'),i=new Image,c=document.createElement('figcaption');i.loading='lazy';i.alt='';i.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(x[0])+'?width=330';c.textContent=x[2][0];f.append(i,c);g.append(f);return c});
+(async()=>{for(let k=0;k<L.length;k+=40){const r=await(await fetch('https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=Artist|LicenseShortName&titles='+encodeURIComponent(L.slice(k,k+40).map(x=>'File:'+x[0]).join('|')))).json();
+const m={};Object.values(r.query.pages).forEach(p=>m[p.title.replace(/^File:/,'')]=p.imageinfo&&p.imageinfo[0]);
+L.slice(k,k+40).forEach((x,j)=>{const n=x[0][0].toUpperCase()+x[0].slice(1),d=m[norm(n)],c=el[k+j];if(!d){bad.push(x[0]);return}
+const e=d.extmetadata||{},t=new DOMParser().parseFromString((e.Artist||{}).value||'autore non indicato','text/html').body.textContent.trim().slice(0,90),a=document.createElement('a');a.href=d.descriptionurl;a.textContent=t+', '+((e.LicenseShortName||{}).value||'');c.append(document.createElement('br'),a)})}
+if(bad.length)document.getElementById('s').textContent='Dati non trovati per: '+bad.join('; ')})()}
+</script></body></html>
