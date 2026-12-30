@@ -175,7 +175,6 @@ const FOTO={
 ["Muttiah_Muralitharan.jpg","Quale sport pratica questo giocatore?",["Cricket","Baseball","Golf","Tennis"],"8/8b"]],
 "Cinema e musica/foto":[
 ["TenorBalalaika1.jpg","Quale strumento è questo?",["Balalaica","Banjo","Mandolino","Ukulele"],"7/70"],
-["Range_banjo.png","Quale strumento è questo?",["Banjo","Mandolino","Chitarra","Sitar"],"2/2c"],
 ["Deless-10.jpg","Quale strumento è questo?",["Clavicembalo","Pianoforte","Organo","Celesta"],"d/d4"],
 ["Australiandidgeridoos.jpg","Quale strumento è questo?",["Didgeridoo","Corno alpino","Flauto di Pan","Fagotto"],"c/c9"],
 ["Etherwave_Theremin_Kit.jpg","Quale strumento si suona senza toccarlo?",["Theremin","Xilofono","Sitar","Arpa"],"c/c8"],
