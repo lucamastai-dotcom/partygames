@@ -48,6 +48,7 @@ h1{font-size:3.4rem;color:var(--sun)}h1.sm{font-size:2.2rem}h2{font-size:2.1rem}
 .whl svg{display:block;width:100%;will-change:transform}
 .whl text{font:400 13px "Lilita One",Impact,sans-serif;fill:#3b0717}
 .whl b{position:absolute;z-index:1;top:-1.4rem;left:50%;margin-left:-1.1rem;border:1.100rem solid transparent;border-top:2rem solid #fff;border-bottom:0;filter:drop-shadow(0 2px 0 #3b0717)}
+.jk path{fill:#c93a1c}
 .pl .jk{display:inline-block;width:1.200rem;margin:0 0 -.1rem .3rem}
 .ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;width:100%;margin-top:1.4rem}
 .ans button{font-size:1.4rem;font-weight:900;line-height:1.2;padding:1rem;min-height:4.4rem}
@@ -91,9 +92,15 @@ h1{font-size:3.4rem;color:var(--sun)}h1.sm{font-size:2.2rem}h2{font-size:2.1rem}
 .cf{position:fixed;top:-2rem;width:.8rem;height:1.3rem;animation:fall 4s linear infinite;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
 @media(max-width:640px){
-h1{font-size:2.7rem}h2{font-size:1.6rem}.opts,.est,.duo{grid-template-columns:minmax(0,1fr)}.duo{gap:.6rem}.pic{height:auto;min-height:12rem}.pic canvas,.pic img,.pic svg{max-height:15rem}.pic img{width:auto}.whl{width:17rem;margin-top:.8rem}.est{gap:1rem}
+h1{font-size:2.7rem}h2{font-size:1.6rem}.opts,.est,.duo{grid-template-columns:minmax(0,1fr)}.duo{gap:.6rem}.pic{height:auto;min-height:12rem}.pic canvas,.pic img,.pic svg{max-height:15rem}.pic img{width:auto}.whl{width:21rem;margin-top:.8rem}.est{gap:1rem}
 .ans button{font-size:1.1rem;padding:.7rem}#who{gap:.4rem}.pod .big{font-size:1.15rem}.pod span{font-size:.87rem}
 #who.edit{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}#top button{padding:.4rem .6rem;margin:0 0 0 .3rem}}
+/* TV e schermi larghi: tutto in proporzione allo schermo */
+@media(min-width:900px) and (orientation:landscape){html{font-size:max(9px,min(1.5vw,2.15vh))}button,.pod input,.duo .ans button{min-height:2.7rem}#top button{min-height:2.2rem;padding:.3rem 1rem}.pod input{font-size:1rem}
+.turno #bar{display:none}.turno #top{padding-bottom:0}.turno #main{padding-top:1.3rem;padding-bottom:0}.turno .whl{width:30.500rem}.turno .duo{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.turno #stage{padding:.3rem 3vw .7rem}.turno .pl>svg{width:4.200rem}.turno .pod{min-height:3.400rem!important}}
+.jo{background:none;color:var(--on);border:.12rem solid #c96a83;font-size:.95rem;min-height:2.2rem;padding:.3rem .9rem}
+.jo svg{width:1rem;margin-right:.4rem;vertical-align:-.12rem}
 </style>
 <footer id="stage"><div id="who"></div></footer>
 </div>
@@ -582,8 +589,9 @@ Array.from({length:22},(x,i)=>'<i class="cf" style="left:'+(i*4.6)+'%;background
 const SHORT={'Scienza e natura':'Scienza','Cinema e musica':'Cinema'},DEG=360/CATS.length;let ang=0,spT=[];
 function wheel(){const a=DEG*Math.PI/360,x=(100*Math.sin(a)).toFixed(2),y=(-100*Math.cos(a)).toFixed(2);if(S.w===2)ang=-CATS.indexOf(S.cat)*DEG;
 return '<svg id="wh" viewBox="-104 -104 208 208" aria-hidden="true" style="transform:rotate('+ang+'deg)"><circle r="103" fill="#fff0e4"/>'+CATS.map((c,i)=>'<g transform="rotate('+i*DEG+')"><path d="M0 0L-'+x+' '+y+'A100 100 0 0 1 '+x+' '+y+'Z" fill="'+COL[i%6]+'"/><text transform="rotate(-90)" x="87" y="4" text-anchor="end">'+(SHORT[c]||c)+'</text></g>').join('')+'<circle r="17" fill="#fff0e4"/><circle r="9" fill="#7a1030"/></svg>'}
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500L15.200 8.600L22.800 9.400L17.100 14.500L18.700 22L12 18.100L5.300 22L6.900 14.500L1.200 9.400L8.800 8.600Z" fill="#ff7a59"/></svg>';
 const jol=p=>p.j==null?1:p.j;
-function side(){const p=S.p[S.t];if(S.w===2)return '<p class="sub">'+esc(p.n)+', è uscito</p><h1>'+esc(S.cat)+'</h1><div class="row">'+btn('cat','Alla domanda','go',S.cat)+(jol(p)&&S.alt?btn('jolly','Usa il jolly e rigira'):'')+'</div><p class="sub">'+(jol(p)?'Hai ancora il jolly per cambiare categoria.':'Jolly già usato.')+'</p>';
+function side(){const p=S.p[S.t];if(S.w===2)return '<p class="sub">'+esc(p.n)+', è uscito</p><h1>'+esc(S.cat)+'</h1><div class="row">'+btn('cat','Alla domanda','go',S.cat)+'</div>'+(jol(p)&&S.alt?'<div class="row"><button class="jo" data-a="jolly">'+STAR+'Usa il jolly: cambia categoria</button></div>':'');
 return '<p class="sub">'+(S.team?'Passate il telecomando alla squadra':'Passa il telecomando a')+'</p><h1>'+esc(p.n)+'</h1><div class="row">'+(S.w===1?'<button class="go" disabled>Gira...</button>':btn('spin','Gira la ruota!','go'))+'</div>'}
 function spin(){const w=$('wh'),me=S,quick=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,T=quick?300:3800;S.w=1;$('side').innerHTML=side();
 const goal=-CATS.indexOf(S.cat)*DEG+(Math.random()-.5)*DEG*.6;ang=goal+360*Math.ceil((ang-goal)/360+4);w.getBoundingClientRect();w.style.transition='transform '+T/1000+'s cubic-bezier(.12,.7,.15,1)';w.style.transform='rotate('+ang+'deg)';
@@ -596,9 +604,9 @@ const act=S.ph==='turn'?S.t:S.ph==='q'||S.ph==='steal'?S.q.by:S.ph==='est'?S.e.o
 who.className=home?'edit':'';
 who.innerHTML=P.map((p,i)=>{const mood=S.ph==='end'?(p.s===m?'joy':'sad'):S.ph==='qres'||S.ph==='eres'?(S.gain[i]?'joy':S.ph==='qres'&&(S.q.first===i||S.q.by===i)?'sad':''):S.ph==='steal'&&S.q.first===i?'sad':'';
 return '<div class="pl'+(i===act?' on':'')+'">'+pet(i,mood)+(home?'<div class="pod"><input id="nm'+i+'" data-i="'+i+'" maxlength="12" autocomplete="off" aria-label="Nome '+(i+1)+'" placeholder="'+esc((cfg.team?'Squadra ':'Giocatore ')+(i+1))+'" value="'+esc((cfg.team?cfg.teams:cfg.names)[i]||'')+'"></div>':
-'<div class="pod" style="min-height:'+(3.6+2.4*p.s/m).toFixed(2)+'rem"><span>'+esc(p.n)+'</span><b class="big">'+p.s+(S.ph!=='end'&&jol(p)?'<svg class="jk" viewBox="0 0 24 24" aria-label="jolly disponibile"><path d="M12 1.500L15.200 8.600L22.800 9.400L17.100 14.500L18.700 22L12 18.100L5.300 22L6.900 14.500L1.200 9.400L8.800 8.600Z" fill="#d9502f"/></svg>':'')+'</b></div>')+'</div>'}).join('')}
+'<div class="pod" style="min-height:'+(3.6+2.4*p.s/m).toFixed(2)+'rem"><span>'+esc(p.n)+'</span><b class="big">'+p.s+(S.ph!=='end'&&jol(p)?STAR.replace('<svg','<svg class="jk"'):'')+'</b></div>')+'</div>'}).join('')}
 
-function render(keep){stop();if(S.ph==='turn'){if(!S.cat||CATS.indexOf(S.cat)<0)turn();if(S.w===1)S.w=0}lock=Date.now()+(keep?0:350);main.innerHTML=V[S.ph]();stage();
+function render(keep){stop();if(S.ph==='turn'){if(!S.cat||CATS.indexOf(S.cat)<0)turn();if(S.w===1)S.w=0}lock=Date.now()+(keep?0:350);$('app').className=S.ph==='turn'?'turno':'';main.innerHTML=V[S.ph]();stage();
 $('info').textContent=S.ph==='home'?'':S.ph==='end'?'Fine partita':'Giro '+(S.r+1)+' di '+S.rounds+(mul()>1?', punti doppi':'');
 $('bmenu').style.display=S.ph==='home'||S.ph==='end'?'none':'';
 $('pskip').style.display=/^(q|steal|est0|est)$/.test(S.ph)?'':'none';
