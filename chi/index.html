@@ -48,8 +48,8 @@ button:focus,input:focus{outline:.28rem solid var(--sun);outline-offset:.18rem}b
 .pl.off{opacity:.4}.pod small{font-size:.95rem;line-height:1.9rem;color:#0b5563}.ghost{background:var(--deep);color:var(--on);font-size:1rem}
 @media(max-width:899px){.lob{grid-template-columns:minmax(0,1fr);justify-items:center;gap:1rem}.qr{width:13rem}}
 </style></head><body>
-<div id="app"><header id="top"><span id="info"></span><nav><button id="bfull">Schermo intero</button><button id="bsnd">Suoni: sì</button><button id="bmenu">Menu</button></nav></header><main id="main"></main><footer id="stage"><div id="who"></div></footer></div>
-<div id="pop" role="dialog" aria-label="Menu"><div><h2>Pausa</h2><button class="go" id="presume">Riprendi</button><button id="pquit">Torna alla stanza</button><button id="pnew">Crea una stanza nuova</button></div></div>
+<div id="app"><header id="top"><span id="info"></span><nav><button id="bhome">Altri giochi</button><button id="bfull">Schermo intero</button><button id="bsnd">Suoni: sì</button><button id="bmenu">Menu</button></nav></header><main id="main"></main><footer id="stage"><div id="who"></div></footer></div>
+<div id="pop" role="dialog" aria-label="Menu"><div><h2>Pausa</h2><button class="go" id="presume">Riprendi</button><button id="pquit">Torna alla stanza</button><button id="pnew">Crea una stanza nuova</button><button id="phome">Altri giochi</button></div></div>
 <script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="comune.js?v=2"></script>
 <script>
 // Ogni carta: domanda che completa "Chi di noi...", nome del premio. Aggiungere le nuove in fondo.
@@ -177,12 +177,12 @@ function stage(){const m=Math.max.apply(null,S.p.map(p=>p.s).concat(0));who.inne
 return '<div class="pl'+(S.ph==='res'&&S.w.indexOf(p.id)>=0?' on':'')+(on(p.id)?'':' off')+'">'+pet(p.c,S.ph==='end'?(p.s===m?'joy':''):g||v?'joy':S.ph==='res'&&S.w.length?'sad':'')+'<div class="pod"><span>'+esc(p.n)+'</span>'+(S.ph==='lobby'?'<small>'+(on(p.id)?'Collegato':'Assente')+'</small>':S.ph==='ask'?'<small>'+(v?'Ha votato':'Sta pensando')+'</small>':'<b class="big">'+p.s+(g?' (+'+g+')':'')+'</b>')+'</div></div>'}).join('')}
 function refresh(){stage();if(S.ph==='lobby'){$('lt').innerHTML=lobTxt();const g=main.querySelector('.go'),d=live().length<3;if(g.disabled!==d){g.disabled=d;if(!d&&!pop.className)g.focus({preventScroll:true})}}if(S.ph==='ask')$('at').innerHTML=askTxt();const n=$('nt');if(n)n.textContent=netTxt()}
 function render(keep){lock=Date.now()+350;main.innerHTML=V[S.ph]();stage();if(S.ph==='lobby')main.querySelector('.go').disabled=live().length<3;
-$('info').textContent=S.ph==='lobby'?'':S.ph==='end'?'Fine partita':'Domanda '+(S.r+1)+' di '+S.rounds+', stanza '+S.code;$('bmenu').style.display=S.ph==='lobby'?'none':'';
+$('info').textContent=S.ph==='lobby'?'':S.ph==='end'?'Fine partita':'Domanda '+(S.r+1)+' di '+S.rounds+', stanza '+S.code;$('bmenu').style.display=S.ph==='lobby'?'none':'';$('bhome').style.display=S.ph==='lobby'?'':'none';
 const f=keep?main.querySelector(keep):main.querySelector('.go:not([disabled])')||main.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true});if(!keep)window.scrollTo(0,0)}
 function menu(o){pop.className=o?'show':'';const f=o?$('presume'):main.querySelector('.go,button');if(f)f.focus()}
 const act={start:start,lob:()=>go('lobby'),set:b=>{cfg.rounds=+b.dataset.v;put('cn-cfg2',cfg);render('[data-v="'+cfg.rounds+'"]')},close:reveal,skip:draw,next:next};
 main.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b&&!b.disabled&&Date.now()>=lock)act[b.dataset.a](b)});
-$('bmenu').onclick=()=>menu(true);$('presume').onclick=()=>menu(false);$('pquit').onclick=()=>{menu(false);go('lobby')};
+$('bmenu').onclick=()=>menu(true);$('bhome').onclick=$('phome').onclick=()=>{location.href='../'};$('presume').onclick=()=>menu(false);$('pquit').onclick=()=>{menu(false);go('lobby')};
 $('pnew').onclick=()=>{menu(false);if(net)net.close();net=null;up=0;born=Date.now();seen={};S={code:rnd(6,AZ),ph:'lobby',p:[]};render();connect()};
 const lab=()=>$('bsnd').textContent='Suoni: '+(cfg.snd?'sì':'no');lab();$('bsnd').onclick=()=>{cfg.snd=cfg.snd?0:1;put('cn-cfg2',cfg);lab();snd('ok')};
 if(!document.fullscreenEnabled)$('bfull').style.display='none';$('bfull').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{$('bfull').style.display='none'})};

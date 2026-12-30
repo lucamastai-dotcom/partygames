@@ -58,8 +58,8 @@ button:focus,input:focus{outline:.28rem solid var(--sun);outline-offset:.18rem}b
 @media(min-width:900px) and (orientation:landscape){.board #main{padding-top:.2rem;padding-bottom:.6rem}.board #stage{padding:.2rem 3vw .6rem}.board .pl>svg{width:3.9rem}.board #top{padding-bottom:.2rem}}
 @media(max-width:899px){.lob,.play{grid-template-columns:minmax(0,1fr);justify-items:center;gap:1rem}.qr{width:13rem}.play canvas{width:100%;height:auto}.gal figure{width:44%}}
 </style></head><body>
-<div id="app"><header id="top"><span id="info"></span><nav><button id="bfull">Schermo intero</button><button id="bsnd">Suoni: sì</button><button id="bmenu">Menu</button></nav></header><main id="main"></main><footer id="stage"><div id="who"></div></footer></div>
-<div id="pop" role="dialog" aria-label="Menu"><div><h2>Pausa</h2><button class="go" id="presume">Riprendi</button><button id="pquit">Torna alla stanza</button><button id="pnew">Crea una stanza nuova</button></div></div>
+<div id="app"><header id="top"><span id="info"></span><nav><button id="bhome">Altri giochi</button><button id="bfull">Schermo intero</button><button id="bsnd">Suoni: sì</button><button id="bmenu">Menu</button></nav></header><main id="main"></main><footer id="stage"><div id="who"></div></footer></div>
+<div id="pop" role="dialog" aria-label="Menu"><div><h2>Pausa</h2><button class="go" id="presume">Riprendi</button><button id="pquit">Torna alla stanza</button><button id="pnew">Crea una stanza nuova</button><button id="phome">Altri giochi</button></div></div>
 <script src="../chi/mqtt.min.js"></script><script src="../chi/qrcode.js"></script><script src="../chi/comune.js?v=2"></script><script src="disegno.js?v=1"></script>
 <script>
 // Parole: facili, medie, difficili. Dopo la barra, le altre risposte accettate.
@@ -127,12 +127,12 @@ function feed(){const f=$('feed');if(f&&S.ph==='draw')f.innerHTML=S.fd.slice(-5)
 function time(){if(S.ph!=='draw')return;const s=$('sec'),l=left();s.textContent=l;s.className='big sec'+(l<=15?' hot':'');const h=hint(),e=$('hint');if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
 function refresh(){stage();feed();if(S.ph==='lobby'){$('lt').innerHTML=lobTxt();const g=main.querySelector('.go'),d=live().length<3;if(g.disabled!==d){g.disabled=d;if(!d&&!pop.className)g.focus({preventScroll:true})}}const n=$('nt');if(n)n.textContent=netTxt()}
 function render(keep){lock=Date.now()+350;$('app').className=/draw|res/.test(S.ph)?'board':'';main.innerHTML=V[S.ph]();stage();feed();paint();time();if(S.ph==='lobby')main.querySelector('.go').disabled=live().length<3;
-$('info').textContent=S.ph==='lobby'?'':S.ph==='end'?'Fine partita':'Disegno '+S.tn+' di '+(S.tn+S.q.length)+', stanza '+S.code;$('bmenu').style.display=S.ph==='lobby'?'none':'';
+$('info').textContent=S.ph==='lobby'?'':S.ph==='end'?'Fine partita':'Disegno '+S.tn+' di '+(S.tn+S.q.length)+', stanza '+S.code;$('bmenu').style.display=S.ph==='lobby'?'none':'';$('bhome').style.display=S.ph==='lobby'?'':'none';
 const f=keep?main.querySelector(keep):main.querySelector('.go:not([disabled])')||(S.ph==='lobby'?main.querySelector('button:not([disabled])'):null);if(f)f.focus({preventScroll:true});else if(document.activeElement)document.activeElement.blur();if(!keep)window.scrollTo(0,0)}
 function menu(o){pop.className=o?'show':'';const f=o?$('presume'):main.querySelector('.go');if(f)f.focus()}
 const act={start:start,lob:()=>go('lobby'),set:b=>{cfg.giri=+b.dataset.v;put('dz-cfg',cfg);render('[data-v="'+cfg.giri+'"]')},skip:skip,next:next};
 main.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b&&!b.disabled&&Date.now()>=lock)act[b.dataset.a](b)});
-$('bmenu').onclick=()=>menu(true);$('presume').onclick=()=>menu(false);$('pquit').onclick=()=>{menu(false);go('lobby')};
+$('bmenu').onclick=()=>menu(true);$('bhome').onclick=$('phome').onclick=()=>{location.href='../'};$('presume').onclick=()=>menu(false);$('pquit').onclick=()=>{menu(false);go('lobby')};
 $('pnew').onclick=()=>{menu(false);if(net)net.close();net=null;up=0;born=Date.now();seen={};S={code:rnd(6,AZ),ph:'lobby',p:[]};render();connect()};
 const lab=()=>$('bsnd').textContent='Suoni: '+(cfg.snd?'sì':'no');lab();$('bsnd').onclick=()=>{cfg.snd=cfg.snd?0:1;put('dz-cfg',cfg);lab();snd('ok')};
 if(!document.fullscreenEnabled)$('bfull').style.display='none';$('bfull').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{$('bfull').style.display='none'})};

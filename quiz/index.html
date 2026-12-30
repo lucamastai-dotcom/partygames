@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Serata quiz</title>
+<meta name="claude:search" content="Party game a quiz in italiano per la TV, da giocare a turno con il telecomando o la tastiera. Da 2 a 6 giocatori o da 2 a 4 squadre rispondono a domande di cultura generale, rubano punti e fanno stime numeriche. Palco color ciliegia con mostriciattoli colorati sui podi. Gioco a domande, trivia, quiz show per famiglie.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
+<style>
+:root{--bg:#7a1030;--deep:#560a21;--card:#fff0e4;--ink:#3b0717;--sun:#ffd23f;--sea:#2ec4c6;--on:#fff0e4}
+*{box-sizing:border-box;min-width:0}
+html{font-size:15px;font-size:clamp(15px,min(1.5vw,2.2vh),44px);height:100%}
+body{margin:0;height:100%;color-scheme:dark;background:var(--bg);color:var(--on);font:700 1rem/1.4 Nunito,Arial,sans-serif;overflow-x:hidden}
+h1,h2,.big{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:.8rem;min-height:44px;padding:.55rem 1.1rem;background:var(--card);color:var(--ink);transition:transform .12s}
+button:focus,input:focus{outline:.28rem solid var(--sun);outline-offset:.18rem}
+button:focus{transform:scale(1.03)}
+button:disabled{cursor:default}
+.go{background:var(--sun);color:var(--ink);font-family:"Lilita One",Impact,sans-serif;font-size:1.5rem;padding:.6rem 2rem}
+.go:focus{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;background:repeating-linear-gradient(90deg,#7a1030 0,#8b1639 3.2rem,#6b0d29 6.4rem)}
+#top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.8rem 4vw .3rem}
+#top button{background:var(--deep);color:var(--on);font-size:.9rem;margin-left:.5rem}
+#info{font-size:1rem}
+#bar{height:.7rem;margin:.3rem 4vw 0;border-radius:1rem;background:var(--deep);overflow:hidden;visibility:hidden}
+#bar i{display:block;height:100%;background:var(--sun);transform-origin:left}
+#main{padding:1rem 4vw;display:grid;align-content:center;justify-items:center;text-align:center;width:100%;max-width:84rem;margin:0 auto}
+</style>
+<div id="app">
+<div><header id="top"><span id="info"></span><nav><button id="bhome">Altri giochi</button><button id="bfull">Schermo intero</button><button id="bsnd">Suoni: sì</button><button id="bmenu">Menu</button></nav></header><div id="bar"><i></i></div></div>
+<style>
+h1{font-size:3.4rem;color:var(--sun)}h1.sm{font-size:2.2rem}h2{font-size:2.1rem}
+.sub{font-size:1.15rem;margin-top:.5rem}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 2.4rem;width:100%;max-width:58rem;margin:1.1rem 0}
+.opt{text-align:left}.opt b{display:block;margin-bottom:.3rem}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.4rem}
+.seg button{background:var(--deep);color:var(--on);padding:.5rem .3rem}
+.seg button.on{background:var(--sea);color:#062b2c}
+.row{display:flex;flex-wrap:wrap;justify-content:center;margin-top:1.1rem}.row button{margin:.3rem .5rem}
+.whl{position:relative;width:24rem;max-width:100%;margin:0 auto}
+.whl svg{display:block;width:100%;will-change:transform}
+.whl text{font:400 13px "Lilita One",Impact,sans-serif;fill:#3b0717}
+.whl b{position:absolute;z-index:1;top:-1.4rem;left:50%;margin-left:-1.1rem;border:1.100rem solid transparent;border-top:2rem solid #fff;border-bottom:0;filter:drop-shadow(0 2px 0 #3b0717)}
+.jk path{fill:#c93a1c}
+.pl .jk{display:inline-block;width:1.200rem;margin:0 0 -.1rem .3rem}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;width:100%;margin-top:1.4rem}
+.ans button{font-size:1.4rem;font-weight:900;line-height:1.2;padding:1rem;min-height:4.4rem}
+.ans .no{background:var(--deep);color:#e3a9b6;text-decoration:line-through}
+.ans .yes{background:var(--sea);color:#062b2c}
+.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2.2rem;align-items:center;width:100%}
+.duo .ans{grid-template-columns:minmax(0,1fr);gap:.6rem;margin-top:1rem}.duo .ans button{min-height:44px;font-size:1.3rem;padding:.45rem 1rem}.duo .ans{gap:.5rem}.duo .row{margin-top:.6rem}
+.pic{display:grid;place-items:center;height:21.5rem;position:relative}
+.pic canvas,.pic img{max-width:100%;max-height:21.5rem;border-radius:.8rem;border:.35rem solid var(--card);background:var(--deep)}
+.pic img{width:100%;height:auto;max-width:29rem}  .pic svg{height:21rem;max-width:100%}
+.pic span{position:absolute;font-size:1.2rem}
+.hear{display:grid;grid-auto-flow:column;gap:.7rem;align-items:center;justify-content:center;margin:1rem auto 0;background:var(--sea);color:#062b2c;font-size:1.3rem;font-weight:900;padding:.7rem 1.6rem}
+.hear~.row{margin-top:.6rem}
+.hear svg{width:1.8rem}
+.est{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2.4rem;align-items:center;width:100%;text-align:left}
+.num{font-size:2.8rem;background:var(--card);color:var(--ink);border-radius:.8rem;padding:.3rem 1rem;text-align:center;min-height:3.8rem}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.6rem}
+.pad button{font-size:1.35rem;font-weight:900;padding:.35rem .2rem}.pad .ok{background:var(--sun)}
+.list{list-style:none;margin:1rem 0 0;padding:0;width:100%;max-width:46rem}
+.list li{display:flex;justify-content:space-between;background:var(--deep);border-radius:.6rem;padding:.4rem 1rem;margin-top:.4rem;font-size:1.15rem;text-align:left}
+.list .win{background:var(--sun);color:var(--ink)}
+@media(min-width:641px){.list.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:0 .8rem;max-width:58rem}}
+.msg{color:var(--sun);min-height:1.5em;margin-top:.4rem}
+.hero svg{width:9rem;display:block;margin:0 auto}
+</style>
+<main id="main"></main>
+<style>
+#stage{position:relative;padding:.6rem 3vw 1rem;background:linear-gradient(#0000 0,#0000 58%,#d98a52 58%,#a85a30 100%)}
+#who{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,11rem);justify-content:center;align-items:end;gap:1rem}
+.pl{text-align:center}
+.pl svg{display:block;width:5.4rem;max-width:88%;margin:0 auto -.25rem;position:relative}
+.pl.on>svg{animation:hop .7s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-.7rem)}}
+.pod{background:var(--card);color:var(--ink);border-radius:.6rem .6rem .2rem .2rem;padding:.35rem .4rem;display:flex;flex-direction:column;justify-content:center;transition:min-height .5s;box-shadow:inset -.6rem 0 0 #e9c9b6}
+.pl.on .pod{background:var(--sun);box-shadow:inset -.6rem 0 0 #e0a91c}
+.pod span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .big{font-size:1.5rem}
+.pod input{width:100%;min-height:44px;font-size:max(16px,1rem);text-align:center;border:0;border-radius:.4rem;background:#fff;color:var(--ink)}
+#pop{position:fixed;top:0;left:0;right:0;bottom:0;background:#2b0410e6;display:none;place-items:center;z-index:5;padding:1rem}
+#pop.show{display:grid}#pop div{display:grid;gap:.9rem;width:100%;max-width:26rem;text-align:center}
+.cf{position:fixed;top:-2rem;width:.8rem;height:1.3rem;animation:fall 4s linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
+@media(max-width:640px){
+h1{font-size:2.7rem}h2{font-size:1.6rem}.opts,.est,.duo{grid-template-columns:minmax(0,1fr)}.duo{gap:.6rem}.pic{height:auto;min-height:12rem}.pic canvas,.pic img,.pic svg{max-height:15rem}.pic img{width:auto}.whl{width:21rem;margin-top:.8rem}.est{gap:1rem}
+.ans button{font-size:1.1rem;padding:.7rem}#who{gap:.4rem}.pod .big{font-size:1.15rem}.pod span{font-size:.87rem}
+#who.edit{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}#top button{padding:.4rem .6rem;margin:0 0 0 .3rem}}
+/* TV e schermi larghi: tutto in proporzione allo schermo */
+@media(min-width:900px) and (orientation:landscape){html{font-size:max(9px,min(1.5vw,2.15vh))}button,.pod input,.duo .ans button{min-height:2.7rem}#top button{min-height:2.2rem;padding:.3rem 1rem}.pod input{font-size:1rem}
+.turno #bar{display:none}.turno #top{padding-bottom:0}.turno #main{padding-top:1.3rem;padding-bottom:0}.turno .whl{width:30.500rem}.turno .duo{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.turno #stage{padding:.3rem 3vw .7rem}.turno .pl>svg{width:4.200rem}.turno .pod{min-height:3.400rem!important}}
+.jo{background:none;color:var(--on);border:.12rem solid #c96a83;font-size:.95rem;min-height:2.2rem;padding:.3rem .9rem}
+.jo svg{width:1rem;margin-right:.4rem;vertical-align:-.12rem}
+</style>
+<footer id="stage"><div id="who"></div></footer>
+</div>
+<div id="pop" role="dialog" aria-label="Menu"><div><h2>Pausa</h2><button class="go" id="presume">Riprendi</button><button id="pskip">Cambia domanda</button><button id="pquit">Termina e torna all'inizio</button><button id="phome">Altri giochi</button></div></div>
+
+<script src="media.js?v=8"></script>
+<script>
+// Domande: la prima risposta è quella giusta. Aggiungere le nuove sempre in fondo alla categoria.
+const QUIZ={
+'Storia':[
+['In che anno è caduto il Muro di Berlino?','1989','1987','1991','1985'],
+['Chi fu il primo imperatore romano?','Augusto','Giulio Cesare','Nerone','Traiano'],
+['In che anno gli italiani scelsero la Repubblica con il referendum?','1946','1943','1945','1948'],
+['Quale città fu sepolta dal Vesuvio nel 79 d.C. insieme a Ercolano?','Pompei','Paestum','Ostia','Cuma'],
+['Chi guidò la spedizione dei Mille?','Giuseppe Garibaldi','Giuseppe Mazzini','Camillo Cavour','Nino Bixio'],
+['In che anno affondò il Titanic?','1912','1905','1918','1921'],
+['Quale popolo costruì Machu Picchu?','Gli Inca','I Maya','Gli Aztechi','Gli Olmechi'],
+['Chi fu la prima donna a vincere un premio Nobel?','Marie Curie','Grazia Deledda','Rita Levi-Montalcini','Madre Teresa'],
+['Chi fu il primo uomo nello spazio?','Jurij Gagarin','Neil Armstrong','Buzz Aldrin','John Glenn'],
+['Su quale isola morì Napoleone?','Sant\'Elena','Elba','Corsica','Malta'],
+['Quale fu la prima capitale del Regno d\'Italia?','Torino','Firenze','Roma','Milano'],
+['Chi dipinse la volta della Cappella Sistina?','Michelangelo','Raffaello','Leonardo','Botticelli'],
+['Da quale porto spagnolo partì Colombo nel 1492?','Palos','Siviglia','Barcellona','Cadice'],
+['Quali Paesi si affrontarono nella Guerra dei cent\'anni?','Francia e Inghilterra','Spagna e Portogallo','Austria e Prussia','Svezia e Russia'],
+['Di quale faraone fu scoperta la tomba quasi intatta nel 1922?','Tutankhamon','Ramses II','Cheope','Akhenaton'],
+['In che anno sono arrivate monete e banconote in euro?','2002','1999','2000','2004']],
+'Geografia':[
+['Qual è la capitale dell\'Australia?','Canberra','Sydney','Melbourne','Perth'],
+['Qual è il lago più grande d\'Italia?','Garda','Maggiore','Como','Trasimeno'],
+['Qual è lo Stato più piccolo del mondo?','Città del Vaticano','Monaco','San Marino','Liechtenstein'],
+['Quale fiume attraversa Parigi?','Senna','Loira','Rodano','Garonna'],
+['In quale regione si trova Matera?','Basilicata','Puglia','Calabria','Campania'],
+['Qual è la capitale del Canada?','Ottawa','Toronto','Montréal','Vancouver'],
+['Quale fiume attraversa Verona?','Adige','Po','Mincio','Brenta'],
+['In quale Paese si trova il deserto di Atacama?','Cile','Messico','Namibia','Australia'],
+['Quante sono le regioni italiane?','20','18','19','21'],
+['Qual è la montagna più alta dell\'Africa?','Kilimangiaro','Monte Kenya','Toubkal','Monte Stanley'],
+['Qual è la capitale della Turchia?','Ankara','Istanbul','Smirne','Antalya'],
+['Quale stretto separa la Spagna dal Marocco?','Gibilterra','Bosforo','Dardanelli','Hormuz'],
+['Quale Paese ha una bandiera che non è rettangolare?','Nepal','Bhutan','Sri Lanka','Cambogia'],
+['Quale di questi vulcani è il più alto?','Etna','Vesuvio','Stromboli','Vulcano'],
+['In quale oceano si trova il Madagascar?','Indiano','Atlantico','Pacifico','Artico'],
+['Reykjavik è la capitale di quale Paese?','Islanda','Norvegia','Finlandia','Danimarca']],
+'Scienza e natura':[
+['Qual è il pianeta più grande del Sistema solare?','Giove','Saturno','Nettuno','Urano'],
+['Qual è il simbolo chimico dell\'oro?','Au','Ag','Or','Go'],
+['Quante zampe ha un ragno?','8','6','10','12'],
+['Qual è il gas più abbondante nell\'aria?','Azoto','Ossigeno','Anidride carbonica','Argon'],
+['Qual è l\'osso più lungo del corpo umano?','Femore','Tibia','Omero','Perone'],
+['Qual è l\'unico mammifero che vola davvero, senza planare?','Pipistrello','Scoiattolo volante','Petauro','Colugo'],
+['Quanti cuori ha un polpo?','3','1','2','5'],
+['Quanti denti ha un adulto, contando quelli del giudizio?','32','28','30','36'],
+['Qual è l\'animale terrestre più veloce?','Ghepardo','Leone','Antilope','Levriero'],
+['Quale strumento registra i terremoti?','Sismografo','Barometro','Igrometro','Anemometro'],
+['Quale organo produce l\'insulina?','Pancreas','Fegato','Milza','Reni'],
+['Chi formulò la teoria della relatività generale?','Albert Einstein','Isaac Newton','Galileo Galilei','Enrico Fermi'],
+['A quale temperatura Celsius e Fahrenheit segnano lo stesso numero?','-40','0','-10','-100'],
+['Quale metallo è liquido a temperatura ambiente?','Mercurio','Piombo','Stagno','Zinco'],
+['Con quale processo le piante usano la luce per nutrirsi?','Fotosintesi','Fermentazione','Osmosi','Traspirazione'],
+['Qual è l\'uccello più grande del mondo?','Struzzo','Emù','Condor delle Ande','Albatro']],
+'Cinema e musica':[
+['Chi ha diretto "La vita è bella"?','Roberto Benigni','Giuseppe Tornatore','Gabriele Salvatores','Nanni Moretti'],
+['Chi ha diretto "Titanic" del 1997?','James Cameron','Steven Spielberg','Ridley Scott','George Lucas'],
+['Chi ha composto "Le quattro stagioni"?','Antonio Vivaldi','Giuseppe Verdi','Gioachino Rossini','Niccolò Paganini'],
+['Da quale città venivano i Beatles?','Liverpool','Londra','Manchester','Birmingham'],
+['Quante corde ha un violino?','4','3','5','6'],
+['A quale casa di Hogwarts appartiene Harry Potter?','Grifondoro','Serpeverde','Corvonero','Tassorosso'],
+['Chi compose le musiche dei western di Sergio Leone?','Ennio Morricone','Nino Rota','Nicola Piovani','Luis Bacalov'],
+['Chi era il cantante dei Queen?','Freddie Mercury','David Bowie','Mick Jagger','Elton John'],
+['Chi ha composto il "Nabucco"?','Giuseppe Verdi','Giacomo Puccini','Gioachino Rossini','Vincenzo Bellini'],
+['Di che colore è la pillola che Neo sceglie in "Matrix"?','Rossa','Blu','Verde','Gialla'],
+['Chi interpreta Jack Sparrow?','Johnny Depp','Orlando Bloom','Brad Pitt','Tom Cruise'],
+['Chi vinse Sanremo 1958 con "Nel blu dipinto di blu"?','Domenico Modugno','Adriano Celentano','Gianni Morandi','Claudio Villa'],
+['Per quale strumento è famoso Paganini?','Violino','Pianoforte','Flauto','Arpa'],
+['In "Star Wars", chi è il padre di Luke Skywalker?','Darth Vader','Obi-Wan Kenobi','Yoda','Han Solo'],
+['Chi ha vinto Sanremo 2021 con "Zitti e buoni"?','Måneskin','Negramaro','Subsonica','Modà'],
+['Chi interpreta Indiana Jones al cinema?','Harrison Ford','Sean Connery','Mel Gibson','Kevin Costner'],
+['Chi canta "Albachiara"?','Vasco Rossi','Ligabue','Zucchero','Pino Daniele'],
+['Chi canta "Certe notti"?','Ligabue','Vasco Rossi','Jovanotti','Max Pezzali'],
+['Chi portò al successo "Azzurro"?','Adriano Celentano','Gianni Morandi','Domenico Modugno','Rino Gaetano'],
+['Chi canta "La canzone del sole"?','Lucio Battisti','Lucio Dalla','Fabrizio De André','Francesco De Gregori'],
+['Chi ha scritto "Caruso"?','Lucio Dalla','Pino Daniele','Lucio Battisti','Franco Battiato'],
+['Chi canta "Thriller"?','Michael Jackson','Prince','Stevie Wonder','Lionel Richie'],
+['Chi canta "Rolling in the Deep"?','Adele','Amy Winehouse','Duffy','Dua Lipa'],
+['Quale gruppo suona "Viva la vida"?','Coldplay','U2','Muse','Radiohead'],
+['Chi canta "Blinding Lights"?','The Weeknd','Bruno Mars','Drake','Justin Bieber'],
+['Chi ha vinto Sanremo 2019 con "Soldi"?','Mahmood','Ultimo','Achille Lauro','Irama'],
+['Chi ha vinto Sanremo 2022 con "Brividi"?','Mahmood e Blanco','Elisa','Gianni Morandi','La Rappresentante di Lista'],
+['Chi ha vinto Sanremo 2024 con "La noia"?','Angelina Mango','Annalisa','Geolier','Elodie'],
+['Chi canta "Shape of You"?','Ed Sheeran','Shawn Mendes','Sam Smith','Harry Styles'],
+['Quale gruppo canta "Dancing Queen"?','ABBA','Bee Gees','Boney M.','Blondie'],
+['Quale gruppo suona "Smells Like Teen Spirit"?','Nirvana','Pearl Jam','Metallica','Green Day'],
+['Chi vinse Sanremo Giovani con "La solitudine"?','Laura Pausini','Giorgia','Irene Grandi','Elisa'],
+['In quale film si sente "My Heart Will Go On"?','Titanic','Ghost','Pretty Woman','Guardia del corpo'],
+['In quale film Disney si canta "All\'alba sorgerò"?','Frozen','Rapunzel','Oceania','Encanto'],
+['Chi canta "Sarà perché ti amo"?','Ricchi e Poveri','Matia Bazar','Pooh','I Cugini di Campagna']],
+'Sport':[
+['Quanti giocatori per squadra sono in campo nella pallavolo?','6','5','7','8'],
+['Quanti Mondiali di calcio ha vinto l\'Italia maschile?','4','2','3','5'],
+['In che anno l\'Italia ha vinto il Mondiale in Germania?','2006','1998','2002','2010'],
+['Di che colore è la maglia del primo in classifica al Giro d\'Italia?','Rosa','Gialla','Rossa','Azzurra'],
+['Quale città ospitò le Olimpiadi estive del 1960?','Roma','Tokyo','Atene','Parigi'],
+['Su quale superficie si gioca a Wimbledon?','Erba','Terra rossa','Cemento','Sintetico'],
+['Quante buche ha un campo da golf regolamentare?','18','9','12','21'],
+['Di quale Paese è Usain Bolt?','Giamaica','Stati Uniti','Bahamas','Cuba'],
+['In quali specialità dello sci vinceva Alberto Tomba?','Slalom e gigante','Discesa e superG','Salto e combinata','Fondo e staffetta'],
+['Quanti minuti dura una partita di rugby a 15?','80','60','70','90'],
+['Quale numero aveva sulla moto Valentino Rossi?','46','27','58','93'],
+['Chi vinse i 100 metri alle Olimpiadi di Tokyo?','Marcell Jacobs','Filippo Tortu','Usain Bolt','Fred Kerley'],
+['Quale nazionale di rugby è chiamata All Blacks?','Nuova Zelanda','Australia','Sudafrica','Inghilterra'],
+['Come si dice "zero" nel punteggio del tennis in inglese?','Love','Nil','Duck','Null'],
+['Quanti chilometri è lunga una maratona?','42,195','38,750','40,000','45,500'],
+['Quale arte marziale significa "via della cedevolezza"?','Judo','Karate','Taekwondo','Kendo']],
+'Cucina':[
+['Con quale legume si prepara l\'hummus?','Ceci','Lenticchie','Fave','Piselli'],
+['Quale formaggio vuole la carbonara tradizionale romana?','Pecorino','Mozzarella','Gorgonzola','Fontina'],
+['Quale spezia dà il giallo al risotto alla milanese?','Zafferano','Curcuma','Curry','Paprika'],
+['Di quale regione sono tipici i pizzoccheri?','Lombardia','Veneto','Piemonte','Liguria'],
+['Qual è l\'ingrediente principale del guacamole?','Avocado','Cetriolo','Mango','Papaya'],
+['Da quale Paese viene la paella?','Spagna','Portogallo','Messico','Grecia'],
+['Con quale cereale si fa la polenta gialla?','Mais','Riso','Segale','Avena'],
+['Che frutta secca c\'è nel pesto alla genovese?','Pinoli','Noci','Mandorle','Pistacchi'],
+['Quale dolce si fa con mascarpone, savoiardi e caffè?','Tiramisù','Zuppa inglese','Panna cotta','Cassata'],
+['Quale alga avvolge il sushi maki?','Nori','Kombu','Wakame','Spirulina'],
+['Da quale pianta si ricava la tequila?','Agave','Canna da zucchero','Mais','Orzo'],
+['Di quale regione è il formaggio Castelmagno?','Piemonte','Lombardia','Toscana','Umbria'],
+['Da quale parte della pianta si ottiene la liquirizia?','Radice','Foglia','Seme','Fiore'],
+['Di quale regione sono tipiche le orecchiette?','Puglia','Marche','Toscana','Lazio'],
+['Con quale frutto si fa il sidro?','Mela','Uva','Pesca','Ciliegia'],
+['Qual è la verdura della parmigiana classica?','Melanzana','Zucchina','Peperone','Carciofo'],
+["Cosa vuol dire cuocere a bagnomaria?","In un recipiente immerso nell'acqua calda","Direttamente nell'acqua bollente","Al vapore, dentro un cestello","In acqua fredda con il ghiaccio"],
+["Quali verdure formano il soffritto classico?","Cipolla, carota e sedano","Cipolla, aglio e peperone","Carota, zucchina e porro","Aglio, sedano e pomodoro"],
+["Cosa vuol dire mantecare un risotto?","Amalgamarlo con burro e formaggio","Tostare il riso a secco","Sfumarlo con il vino","Lasciarlo riposare coperto"],
+["Quali sono gli ingredienti base della besciamella?","Burro, farina e latte","Uova, olio e limone","Panna, uova e formaggio","Burro, tuorli e aceto"],
+["Quale salume vuole la vera amatriciana?","Guanciale","Prosciutto crudo","Speck","Salsiccia"],
+["Da quale taglio si ricava l'ossobuco?","Stinco di vitello","Lombata di manzo","Spalla di maiale","Collo d'agnello"],
+["Cosa c'è nella gremolada per l'ossobuco?","Prezzemolo, aglio e limone","Basilico, pinoli e olio","Salvia, burro e pepe","Rosmarino, sale e aceto"],
+["Con quale carne si fa la brisaola della Valchiavenna?","Manzo","Maiale","Pecora","Tacchino"],
+["Che cos'è il violino di capra?","Un prosciutto di capra stagionato","Un formaggio a pasta dura","Un arrosto ripieno","Un dolce di Natale"],
+["Che cos'è un crotto?","Una cantina naturale tra le rocce","Un forno per il pane","Una pentola di rame","Un formaggio di alpeggio"],
+["Con quale farina si fanno i pizzoccheri?","Grano saraceno","Castagne","Farro","Ceci"],
+["Quale verdura è indispensabile nella cassoeula?","Verza","Spinaci","Carciofo","Melanzana"],
+["Di quale regione sono tipici i casoncelli?","Lombardia","Lazio","Sicilia","Liguria"],
+["Quali sono gli ingredienti principali della bagna cauda?","Acciughe e aglio","Tonno e capperi","Fontina e uova","Funghi e panna"],
+["Di quale regione è il vitello tonnato?","Piemonte","Veneto","Campania","Umbria"],
+["Con quale farina si fa la farinata ligure?","Ceci","Mais","Castagne","Riso"],
+["Di quale regione è la ribollita?","Toscana","Veneto","Abruzzo","Calabria"],
+["Di quale regione è la 'nduja?","Calabria","Sardegna","Puglia","Marche"],
+["Di quale regione sono i culurgiones?","Sardegna","Sicilia","Molise","Friuli-Venezia Giulia"],
+["Di quale regione sono le olive all'ascolana?","Marche","Umbria","Lazio","Basilicata"],
+["Con quale carne si fanno gli arrosticini abruzzesi?","Pecora","Pollo","Maiale","Coniglio"],
+["In quale città si mangiano i supplì al telefono?","Roma","Bologna","Torino","Palermo"],
+["Di quale città è tipico il baccalà mantecato?","Venezia","Napoli","Bari","Firenze"],
+["Qual è il ripieno classico dello strudel?","Mele","Ciliegie","Pere","Prugne"],
+["Con quale città si lega l'aceto balsamico?","Modena","Parma","Ferrara","Siena"],
+["Con quale latte si fa la mozzarella campana DOP?","Bufala","Capra","Pecora","Asina"],
+["Che cos'è la maizena?","Amido di mais","Lievito in polvere","Fecola di patate","Farina di riso"],
+["A cosa serve la mandolina in cucina?","Ad affettare le verdure","A montare la panna","A stendere la pasta","A sbucciare la frutta"],
+["Quale scala misura il piccante dei peperoncini?","Scoville","Richter","Mercalli","Beaufort"],
+["Quale gusto è chiamato umami?","Il saporito","L'amaro","L'aspro","Il piccante"],
+["Da quale legume si ricava il tofu?","Soia","Ceci","Lupini","Piselli"],
+["Di quale Paese è tipico il kimchi?","Corea","Giappone","Thailandia","Vietnam"],
+["Di quale Paese è tipico il gulasch?","Ungheria","Grecia","Portogallo","Svezia"],
+["Quali ingredienti ha la salsa tzatziki?","Yogurt e cetrioli","Ceci e sesamo","Avocado e lime","Senape e miele"]],
+"Proverbi":[
+["Chi va piano...","va sano e va lontano","arriva sempre ultimo","non cade mai","risparmia le scarpe"],
+["Can che abbaia...","non morde","non dorme","ha fame","fa la guardia"],
+["Tanto va la gatta al lardo...","che ci lascia lo zampino","che poi si addormenta","che il topo balla","che finisce il lardo"],
+["Il lupo perde il pelo...","ma non il vizio","ma non la fame","ma non i denti","ma non la strada"],
+["Chi dorme non piglia...","pesci","lepri","treni","soldi"],
+["Gallina vecchia fa...","buon brodo","poche uova","buona guardia","gran chiasso"],
+["Rosso di sera...","bel tempo si spera","pioggia si avvera","neve leggera","vento di frontiera"],
+["A caval donato...","non si guarda in bocca","non si mette la sella","si dà molta biada","non si fa correre"],
+["Una rondine non fa...","primavera","il nido","stormo","festa"],
+["Chi troppo vuole...","nulla stringe","molto lavora","poco dorme","tutto ottiene"],
+["Non dire gatto...","se non ce l'hai nel sacco","se senti abbaiare","quando dorme il cane","se non fa le fusa"],
+["Chi semina vento...","raccoglie tempesta","perde il cappello","non miete grano","aspetta la pioggia"],
+["Tra i due litiganti...","il terzo gode","nessuno ha ragione","vince il più forte","paga l'avvocato"],
+["Il diavolo fa le pentole...","ma non i coperchi","ma non la minestra","e accende il fuoco","e poi le vende"],
+["Chi è causa del suo mal...","pianga se stesso","chieda perdono","trovi il rimedio","vada dal dottore"],
+["Natale con i tuoi...","Pasqua con chi vuoi","Capodanno con noi","Ferragosto coi buoi","Carnevale da eroi"],
+["Aprile...","dolce dormire","buon partire","lungo soffrire","tempo di fiorire"],
+["Moglie e buoi...","dei paesi tuoi","non sono mai tuoi","scegli come vuoi","si trovano poi"],
+["Quale proverbio dice che l'apparenza inganna?","L'abito non fa il monaco","Chi cerca trova","Il tempo è denaro","Patti chiari, amicizia lunga"],
+["Quale proverbio dice di accontentarsi di ciò che è sicuro?","Meglio un uovo oggi che una gallina domani","Chi non risica non rosica","La fortuna aiuta gli audaci","Tentar non nuoce"],
+["Quale proverbio dice che i figli somigliano ai genitori?","La mela non cade lontano dall'albero","Una mela al giorno toglie il medico di torno","Chi si somiglia si piglia","Occhio non vede, cuore non duole"],
+["Quale proverbio invita ad agire subito?","Chi ha tempo non aspetti tempo","Il tempo è galantuomo","La notte porta consiglio","Chi va piano va sano e va lontano"],
+["Cosa vuol dire \"Una mano lava l'altra\"?","Ci si aiuta a vicenda","Bisogna essere puliti","Chi fa da sé fa per tre","Non bisogna fidarsi"],
+["Cosa vuol dire \"Chi di spada ferisce, di spada perisce\"?","Il male che fai ti torna indietro","Vince chi è meglio armato","La guerra non finisce mai","Chi attacca per primo vince"],
+["Cosa vuol dire \"Morto un papa se ne fa un altro\"?","Nessuno è insostituibile","Il potere è pericoloso","Le elezioni sono lunghe","Bisogna rispettare gli anziani"],
+["Lombardia: cosa vuol dire \"Chi vusa pussee, la vaca l'è sua\"?","Chi grida di più ottiene ragione","Chi lavora di più guadagna","Chi compra bestiame fa affari","Chi tace fa la figura migliore"],
+["Lombardia: cosa vuol dire \"Offelee, fa el tò mestee\"?","Ognuno faccia il proprio lavoro","Chi offende chieda scusa","I dolci si fanno con calma","Bisogna cambiare mestiere"],
+["Lombardia: cosa vuol dire \"Piutost che nient, l'è mej piutost\"?","Meglio poco che niente","Meglio tardi che mai","Meglio soli che male accompagnati","Meglio tacere che parlare"],
+["Veneto: cosa vuol dire \"Xe pezo el tacon del buso\"?","Il rimedio è peggiore del danno","Chi rompe paga","Il sarto è troppo caro","Le scarpe vanno riparate"],
+["Liguria: cosa vuol dire \"Chi no cianze no tetta\"?","Chi non chiede non ottiene","Chi piange non cresce","Chi mangia troppo sta male","Chi dorme non sente"],
+["Toscana: \"Meglio un morto in casa che un...\"","pisano all'uscio","fiorentino a cena","senese a cavallo","lucchese in cantina"],
+["Roma: cosa vuol dire \"Chi va pe' 'sti mari, 'sti pesci pija\"?","Chi rischia ne accetta le conseguenze","Chi viaggia mangia bene","Chi pesca ha pazienza","Chi parte dimentica tutto"],
+["Roma: cosa vuol dire \"Er più pulito c'ha 'a rogna\"?","Nessuno lì è senza colpe","Lavarsi troppo fa male","I ricchi sono puliti","Il cane va portato fuori"],
+["Napoli: cosa vuol dire \"Ogne scarrafone è bello 'a mamma soja\"?","Per una mamma il figlio è sempre bello","La bellezza dura poco","In casa ci sono gli insetti","Le mamme sono severe"],
+["Napoli: cosa vuol dire \"'O cane mozzeca 'o stracciato\"?","Le disgrazie colpiscono chi già sta male","I cani vanno tenuti legati","Chi veste bene non rischia","Chi scappa viene morso"],
+["Calabria: \"Cu' pecura si faci...\"","u lupu s'a mangia","u pastori a tosa","a lana s'a teni","a muntagna a sapi"],
+["Sicilia: cosa vuol dire \"Cu nesci, arrinesci\"?","Chi parte ha successo","Chi entra resta","Chi canta è felice","Chi torna trova casa"],
+["Sicilia: cosa vuol dire \"Calati juncu ca passa la china\"?","Abbi pazienza finché passa la bufera","Raccogli i giunchi in riva al fiume","Scendi, che la strada è ripida","Lavora mentre c'è il sole"],
+["Sardegna: cosa vuol dire \"Chentu concas, chentu berritas\"?","Ognuno ha le sue idee","Fa molto freddo","I soldati sono pronti","Chi ha testa usi le gambe"]],
+"Modi di dire":[
+["Cosa vuol dire \"avere le mani bucate\"?","Spendere troppo","Rompere tutto","Lavorare molto","Essere molto generosi"],
+["Come si dice abbandonare qualcuno all'improvviso?","Piantare in asso","Mettere alla porta","Tenere sulle spine","Prendere in castagna"],
+["Cosa vuol dire \"cercare il pelo nell'uovo\"?","Essere troppo pignoli","Avere molta fame","Fare un lavoro inutile","Essere molto fortunati"],
+["Prendere lucciole per...","lanterne","stelle","farfalle","candele"],
+["Cosa vuol dire \"menare il can per l'aia\"?","Tirarla per le lunghe","Trattare male gli animali","Andare a passeggio","Fare confusione"],
+["Cosa vuol dire \"avere la coda di paglia\"?","Sentirsi in colpa e stare sulla difensiva","Arrabbiarsi facilmente","Essere molto vanitosi","Correre velocissimi"],
+["Cosa vuol dire \"essere al verde\"?","Essere senza soldi","Essere invidiosi","Stare in campagna","Avere via libera"],
+["Cosa vuol dire \"tirare i remi in barca\"?","Smettere di impegnarsi","Partire per un viaggio","Lavorare in squadra","Prepararsi alla gara"],
+["Cosa vuol dire \"fare orecchie da mercante\"?","Fingere di non sentire","Ascoltare di nascosto","Trattare sul prezzo","Dare buoni consigli"],
+["Cavarsela per il rotto della...","cuffia","botte","scarpa","corda"],
+["Cosa vuol dire \"a iosa\"?","In abbondanza","Di nascosto","Per scherzo","A fatica"],
+["Salvare capra e...","cavoli","pastore","lupo","formaggio"],
+["Dare un colpo al cerchio e uno alla...","botte","ruota","porta","campana"],
+["Cosa vuol dire \"essere come il prezzemolo\"?","Trovarsi dappertutto","Essere sempre freschi","Avere poco carattere","Essere molto magri"],
+["Darsi la zappa sui...","piedi","denti","gomiti","fianchi"],
+["Come si chiama chi contraddice sempre tutti?","Bastian contrario","Azzeccagarbugli","Carneade","Cireneo"],
+["Cosa vuol dire \"fare il portoghese\"?","Entrare senza pagare","Parlare in fretta","Arrivare in ritardo","Mangiare pesce"],
+["Che cos'è una vittoria di Pirro?","Una vittoria costata troppo","Una vittoria facilissima","Una vittoria per sorteggio","Una vittoria inventata"],
+["Che cos'è il tallone d'Achille?","Il punto debole","Una corsa veloce","Un colpo di fortuna","Una promessa"],
+["Che cos'è una spada di Damocle?","Un pericolo che incombe","Un'arma segreta","Un premio al valore","Una decisione giusta"],
+["Fare di tutta l'erba un...","fascio","prato","mazzo","fuoco"],
+["Cosa vuol dire \"andare a Canossa\"?","Umiliarsi per chiedere perdono","Fare una lunga gita","Vincere una battaglia","Perdersi per strada"],
+["Che cos'è una promessa da marinaio?","Una promessa che non si mantiene","Un giuramento solenne","Un invito a cena","Un contratto scritto"],
+["Cosa vuol dire \"acqua in bocca!\"?","Mantieni il segreto","Bevi piano","Sta per piovere","Hai fame"],
+["Cosa vuol dire \"mangiare la foglia\"?","Capire l'inganno","Seguire una dieta","Accontentarsi di poco","Perdere la pazienza"],
+["Cosa vuol dire \"tagliare la testa al toro\"?","Risolvere la questione in modo netto","Arrabbiarsi moltissimo","Fare un gesto coraggioso","Vincere una gara"],
+["Cosa vuol dire \"avere sale in zucca\"?","Avere buon senso","Avere i capelli bianchi","Saper cucinare","Essere testardi"],
+["Cosa vuol dire \"vendere la pelle dell'orso prima di averlo preso\"?","Contare su qualcosa che non si ha ancora","Fare un ottimo affare","Imbrogliare un cliente","Andare a caccia da soli"],
+["Milano: cosa vuol dire \"Ghe pensi mi\"?","Ci penso io","Non ci pensare","Mi manchi","Non lo so"],
+["In quale regione si dice \"Esageruma nen\" per dire \"Non esageriamo\"?","Piemonte","Veneto","Lazio","Marche"],
+["In quale regione si dice \"Fasìn di bessôi\", cioè \"Facciamo da soli\"?","Friuli-Venezia Giulia","Liguria","Toscana","Umbria"],
+["Liguria: cosa vuol dire \"Maniman\"?","Non si sa mai","Vieni qui","Dammi la mano","Buon appetito"],
+["Bologna: chi è un \"umarell\"?","Il pensionato che guarda i cantieri","Il venditore di ombrelli","Il ragazzo che salta la scuola","Il cuoco di tortellini"],
+["Napoli: cosa vuol dire \"fare filone\"?","Saltare la scuola","Comprare il pane","Stare in coda","Corteggiare qualcuno"],
+["Napoli: cosa vuol dire \"Ccà nisciuno è fesso\"?","Qui nessuno si fa imbrogliare","Qui non c'è nessuno","Qui si lavora sodo","Qui si mangia bene"],
+["Sicilia: cosa vuol dire \"Amunì\"?","Andiamo","Ammazza!","Buongiorno","Aspetta"],
+["Sardegna: cosa vuol dire \"Ajò\"?","Andiamo","Aiuto","Ciao","Smettila"],
+["In quale regione si usa \"bigiare\" per saltare la scuola?","Lombardia","Sicilia","Sardegna","Puglia"]],
+"Giochi":[
+["Monopoly: qual è il terreno più caro?","Parco della Vittoria","Viale dei Giardini","Largo Colombo","Bastioni Gran Sasso"],
+["Monopoly: quale di questi terreni è tra i più economici?","Vicolo Corto","Corso Impero","Via Roma","Piazza Dante"],
+["Monopoly: quante case servono prima di un albergo?","4","3","5","2"],
+["Monopoly: quante stazioni ci sono sul tabellone?","4","2","3","6"],
+["Monopoly: con quale lancio si esce di prigione senza pagare?","Un doppio","Un totale di 7","Due sei e basta","Un numero pari"],
+["Risiko: con quanti dadi al massimo si attacca?","3","2","4","5"],
+["Risiko: chi vince se i dadi sono pari?","Chi difende","Chi attacca","Si ritira","Nessuno dei due"],
+["Risiko: quanti territori ci sono sul tabellone?","42","36","48","50"],
+["Risiko: quale territorio confina con l'Alaska oltre il mare?","Kamchatka","Giappone","Islanda","Siam"],
+["Risiko: quale simbolo NON c'è sulle carte territorio?","Nave","Fante","Cavaliere","Cannone"],
+["Risiko: quante armate in più dà il possesso dell'Asia?","7","5","3","10"],
+["Risiko: quante armate in più dà il possesso dell'Oceania?","2","3","5","4"],
+["Boccette: con che cosa si lancia la biglia?","Con la mano","Con la stecca","Con una racchetta","Con il piede"],
+["Boccette: quante biglie ha ciascuna squadra?","4","2","6","8"],
+["Boccette: quanti birilli ha il castello al centro del tavolo?","5","3","7","10"],
+["Bocce: come si chiama la pallina da avvicinare?","Pallino","Birillo","Cocco","Perno"],
+["Biliardo: di che colore è la palla numero 8?","Nera","Rossa","Gialla","Blu"],
+["Poker: di che cosa è fatto un full?","Un tris e una coppia","Due coppie","Quattro carte uguali","Cinque carte in fila"],
+["Texas Hold'em: quante carte coperte riceve ogni giocatore?","2","5","3","4"],
+["Texas Hold'em: quale punto batte un colore?","Full","Scala","Tris","Doppia coppia"],
+["Poker: cosa vuol dire \"all-in\"?","Puntare tutto","Passare la mano","Cambiare le carte","Mostrare le carte"],
+["Poker: qual è il punto più alto?","Scala reale","Poker d'assi","Full","Colore"],
+["Scopa: come si chiama la carta che vale un punto da sola?","Settebello","Asso di coppe","Re di denari","Due di spade"],
+["Scopa: quante carte si danno a ogni giocatore?","3","5","4","10"],
+["Quante carte ha un mazzo italiano da scopa?","40","52","36","54"],
+["Briscola: quanti punti vale l'asso?","11","10","4","1"],
+["Briscola: quanti punti ci sono in tutto nel mazzo?","120","100","61","150"],
+["Tressette: qual è la carta più forte?","Il tre","L'asso","Il re","Il sette"],
+["Burraco: come si chiama la carta del due?","Pinella","Matta","Regina","Pozzetto"],
+["Scacchi: quale pezzo può saltare gli altri?","Cavallo","Alfiere","Torre","Regina"],
+["Scacchi: quale pezzo si muove solo in diagonale?","Alfiere","Torre","Cavallo","Re"],
+["Scacchi: quali pezzi si muovono insieme nell'arrocco?","Re e torre","Re e regina","Alfiere e cavallo","Torre e regina"],
+["Dama italiana: quante pedine ha ogni giocatore?","12","8","16","10"],
+["Tombola: qual è il numero più alto?","90","99","100","75"],
+["Tombola napoletana: cosa significa il 90?","La paura","Il morto","La fortuna","Il caffè"],
+["Tombola napoletana: cosa significa il 77?","Le gambe delle donne","Gli innamorati","I due gobbi","Il diavolo"],
+["Cluedo: che cosa bisogna scoprire?","Assassino, arma e stanza","Ladro, bottino e fuga","Spia, codice e città","Tesoro, mappa e isola"],
+["Trivial Pursuit: quanti spicchi servono per completare la pedina?","6","5","8","4"],
+["UNO: con quante carte si comincia?","7","5","10","6"],
+["Quanto fa la somma di due facce opposte di un dado?","7","6","8","9"],
+["Backgammon: quante pedine ha ogni giocatore?","15","12","10","20"],
+["Roulette: di che colore è lo zero?","Verde","Rosso","Nero","Bianco"],
+["Blackjack: quale punteggio non bisogna superare?","21","17","31","11"],
+["Jenga: che cosa si sfila dalla torre?","Blocchi di legno","Bastoncini","Carte","Anelli"],
+["Subbuteo: con che cosa si muovono i giocatori?","Con un dito","Con una levetta","Con un dado","Con una calamita"],
+["In quale Paese è nato il videogioco Tetris?","Unione Sovietica","Giappone","Stati Uniti","Finlandia"],
+["Quanti sono i fantasmi che inseguono Pac-Man?","4","3","5","6"],
+["Che mestiere fa Super Mario?","Idraulico","Muratore","Pompiere","Cuoco"]],
+"Patente":[
+["Qual è il limite di velocità nei centri abitati, salvo altri segnali?", "50 km/h", "30 km/h", "60 km/h", "70 km/h"],
+["Qual è il limite sulle strade extraurbane secondarie?", "90 km/h", "70 km/h", "110 km/h", "100 km/h"],
+["Qual è il limite sulle strade extraurbane principali?", "110 km/h", "90 km/h", "130 km/h", "100 km/h"],
+["Qual è il limite in autostrada quando piove?", "110 km/h", "130 km/h", "90 km/h", "100 km/h"],
+["Qual è il limite in autostrada per un neopatentato?", "100 km/h", "130 km/h", "110 km/h", "90 km/h"],
+["Quanto alcol può avere nel sangue un neopatentato che guida?", "Zero", "0,5 grammi per litro", "0,2 grammi per litro", "0,8 grammi per litro"],
+["Per quanti anni dalla patente B valgono i limiti di velocità dei neopatentati?", "3", "1", "2", "5"],
+["Quanti punti ha la patente appena presa?", "20", "10", "30", "15"],
+["Quante domande ha l'esame di teoria per la patente B?", "30", "40", "20", "50"],
+["Quanti errori al massimo si possono fare all'esame di teoria?", "3", "4", "2", "5"],
+["A quanti anni si può prendere la patente AM, quella del cinquantino?", "14", "16", "15", "18"],
+["Semaforo giallo fisso: cosa fai?", "Ti fermi, se puoi farlo in sicurezza", "Acceleri per passare in tempo", "Passi sempre con prudenza", "Fai retromarcia"],
+["Semaforo giallo lampeggiante: cosa fai?", "Passi con prudenza rispettando le precedenze", "Ti fermi e aspetti il verde", "Passi, hai sempre la precedenza", "Torni indietro"],
+["A un incrocio senza segnali, a chi dai la precedenza?", "A chi arriva da destra", "A chi arriva da sinistra", "A chi va più veloce", "A chi ha il veicolo più grande"],
+["Lo spazio di arresto è la somma di...", "spazio di reazione e di frenatura", "distanza di sicurezza e sorpasso", "velocità e peso", "frenata e parcheggio"],
+["Se raddoppi la velocità, lo spazio di frenatura diventa circa...", "quattro volte più lungo", "due volte più lungo", "uguale", "tre volte più corto"],
+["Dopo quanti anni si fa la prima revisione di un'auto nuova?", "4", "2", "3", "5"],
+["Dopo la prima, ogni quanti anni si fa la revisione dell'auto?", "2", "1", "4", "3"],
+["Qual è lo spessore minimo del battistrada per un'auto?", "1,6 millimetri", "3 millimetri", "1 millimetro", "5 millimetri"],
+["A che distanza minima dal veicolo fermo si mette il triangolo?", "50 metri", "10 metri", "100 metri", "25 metri"],
+["Cosa si indossa scendendo dall'auto ferma di notte fuori città?", "Il giubbotto riflettente", "Il casco", "I guanti", "Le scarpe antinfortunistiche"],
+["Che cosa impedisce l'ABS?", "Che le ruote si blocchino in frenata", "Che il motore si spenga", "Che le gomme si forino", "Che l'auto consumi troppo"],
+["Che cos'è l'aquaplaning?", "La perdita di aderenza sull'acqua", "Il lavaggio automatico dei vetri", "Un tipo di pneumatico", "Un guasto al radiatore"],
+["Spia rossa dell'olio accesa mentre guidi: cosa fai?", "Ti fermi appena possibile e spegni il motore", "Continui fino a casa", "Acceleri per raffreddare il motore", "Spegni la radio"],
+["Cosa indica la spia blu sul cruscotto?", "Abbaglianti accesi", "Anabbaglianti accesi", "Fendinebbia accesi", "Batteria scarica"],
+["In autostrada libera a tre corsie, dove si viaggia normalmente?", "Nella corsia di destra", "Nella corsia centrale", "Nella corsia di sorpasso", "Sulla corsia di emergenza"],
+["Da quale lato si sorpassa di norma?", "A sinistra", "A destra", "Da entrambi", "Dove c'è più spazio"],
+["Cosa indica la striscia continua al centro della strada?", "Non si può oltrepassare", "Si può sorpassare con prudenza", "La strada è a senso unico", "C'è un parcheggio"],
+["Di che colore sono le strisce dei parcheggi a pagamento?", "Blu", "Bianche", "Gialle", "Verdi"],
+["Di che colore sono le strisce dei posti riservati, come quelli per disabili?", "Gialle", "Blu", "Bianche", "Rosse"],
+["Il vigile alza un braccio in verticale: a cosa corrisponde?", "Al giallo", "Al verde", "Al rosso", "Al semaforo spento"],
+["Arriva un'ambulanza con sirena e lampeggiante: cosa fai?", "Lasci libero il passo, fermandoti se serve", "Acceleri per non intralciarla", "La segui per fare prima", "Continui, se hai il verde"],
+["Qual è il numero unico di emergenza?", "112", "117", "1515", "803116"],
+["A che velocità massima può andare un ciclomotore?", "45 km/h", "60 km/h", "50 km/h", "30 km/h"],
+["Qual è la massa massima di un veicolo guidabile con la patente B?", "3.500 chili", "2.000 chili", "5.000 chili", "7.500 chili"],
+["Fino a quale altezza un bambino viaggia sul seggiolino o rialzo?", "150 centimetri", "120 centimetri", "130 centimetri", "170 centimetri"]]};
+// Stime: domanda, risposta, unità ('anno' = senza punto delle migliaia)
+const EST=[
+['Quanto è alto l\'Everest?',8849,'metri'],['Quanto è alta la Torre Eiffel, antenne comprese?',330,'metri'],
+['Quante ossa ha lo scheletro di un adulto?',206,'ossa'],['In che anno cadde l\'Impero romano d\'Occidente?',476,'anno'],
+['In che anno è stato presentato il primo iPhone?',2007,'anno'],['Quanto è lungo il Po?',652,'chilometri'],
+['Quanto dista in media la Luna dalla Terra?',384400,'chilometri'],['Quanti tasti ha un pianoforte?',88,'tasti'],
+['Quanti canti ha la Divina Commedia?',100,'canti'],['Quanti sono i Paesi membri dell\'ONU?',193,'Paesi'],
+['In quanti giorni terrestri Venere gira intorno al Sole?',225,'giorni'],['Quanti chilometri fa la luce in un secondo?',299792,'chilometri'],
+['Quanto misura la circonferenza della Terra all\'equatore?',40075,'chilometri'],['In che anno morì Leonardo da Vinci?',1519,'anno'],
+['Quanto è profondo il Lago di Garda nel punto massimo?',346,'metri'],['Quanto era lungo il Titanic?',269,'metri'],
+['Quante tessere ha un domino classico?',28,'tessere'],['Quanti minuti ci sono in una settimana?',10080,'minuti'],
+['In che anno si tennero le prime Olimpiadi moderne?',1896,'anno'],['In che anno è nata la Fiat?',1899,'anno'],
+['In che anno si tenne il primo Festival di Sanremo?',1951,'anno'],['Quanto è alto il Burj Khalifa di Dubai?',828,'metri'],
+['Quanti gradi ci sono, più o meno, sulla superficie del Sole?',5500,'gradi'],['In che anno è nata la Coca-Cola?',1886,'anno'],
+['Quanto è alta la cima più alta del Monte Rosa?',4634,'metri'],['In che anno volò il primo aereo dei fratelli Wright?',1903,'anno'],
+['In che anno è stata fondata la LEGO?',1932,'anno'],['Quanto è lungo il Canale di Suez?',193,'chilometri'],
+['In che anno uscì "Biancaneve e i sette nani" della Disney?',1937,'anno'],['Quanto è alta la Statua della Libertà, basamento compreso?',93,'metri'],
+['Quanti elementi ha la tavola periodica?',118,'elementi'],['Quante vertebre ha il collo di una giraffa?',7,'vertebre'],
+['In che anno è stata fondata Google?',1998,'anno'],['In che anno fu completata l\'Autostrada del Sole?',1964,'anno']];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),main=$('main'),who=$('who'),pop=$('pop'),bar=$('bar'),fill=bar.firstElementChild;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse((localStorage.getItem(k)||'null').replace(/Cibo e cucina/g,'Cucina'))||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+const CATS=Object.keys(QUIZ);
+let cfg=get('sq-cfg',{team:0,n:3,rounds:5,time:30,names:[],teams:[],snd:1}),used=get('sq-used',{}),saved=get('sq-game',null);
+let S={ph:'home'},typed='',lock=0,tick=0,left=0,paused=false,ac=null;
+
+// Mostriciattoli
+const COL=['#ffc933','#35c9c4','#ff7a59','#ff9ac1','#5a9bff','#a5d64a'],DK=['#db9a12','#1b9c9a','#d9502f','#dd6a98','#3570d4','#79a828'];
+const BODY=['M50 14C82 14 92 42 90 68C88 92 72 98 50 98S12 92 10 68C8 42 18 14 50 14Z',
+'M22 22H78Q90 22 90 36V84Q90 98 76 98H24Q10 98 10 84V36Q10 22 22 22Z',
+'M50 10Q58 10 64 24L92 82Q96 98 80 98H20Q4 98 8 82L36 24Q42 10 50 10Z',
+'M50 4C74 4 78 22 78 42V80Q78 98 60 98H40Q22 98 22 80V42C22 22 26 4 50 4Z',
+'M30 34C28 14 60 8 68 28C88 24 98 46 86 58C100 74 86 98 66 98H32C10 98 2 74 16 60C4 46 14 32 30 34Z',
+'M50 6C56 28 92 44 90 70C88 92 70 98 50 98S12 92 10 70C8 44 44 28 50 6Z'];
+const TOP=['<path d="M24 26Q14 12 20 2Q30 8 36 20ZM76 26Q86 12 80 2Q70 8 64 20Z" fill="#fff0e4"/>',
+'<path d="M50 24V8" stroke="#3b0717" stroke-width="4"/><circle cx="50" cy="7" r="6" fill="#ff7a59"/>','',
+'<path d="M22 50Q4 44 6 30M78 50Q96 44 94 30" stroke="#dd6a98" stroke-width="8" stroke-linecap="round" fill="none"/>','',''];
+let uid=0;
+function pet(i,m){const y=i===2?56:i===3?38:52,c='c'+(++uid);
+const eyes=i===1?'<circle cx="50" cy="'+y+'" r="17" fill="#fff"/><circle cx="52" cy="'+(y+2)+'" r="8" fill="#3b0717"/><circle cx="55" cy="'+(y-2)+'" r="3" fill="#fff"/>':
+[37,63].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="11" fill="#fff"/><circle cx="'+(x+1)+'" cy="'+(y+2)+'" r="5.5" fill="#3b0717"/><circle cx="'+(x+3)+'" cy="'+y+'" r="2" fill="#fff"/>').join('');
+const q=y+22,mo=m==='sad'?'<path d="M38 '+(q+6)+'Q50 '+(q-4)+' 62 '+(q+6)+'" stroke="#3b0717" stroke-width="4" fill="none" stroke-linecap="round"/>':
+m==='joy'?'<path d="M34 '+(q-2)+'H66Q64 '+(q+16)+' 50 '+(q+16)+'T34 '+(q-2)+'Z" fill="#3b0717"/><path d="M42 '+(q+11)+'Q50 '+(q+5)+' 58 '+(q+11)+'Q50 '+(q+17)+' 42 '+(q+11)+'Z" fill="#ff7a59"/>':
+'<path d="M38 '+q+'Q50 '+(q+10)+' 62 '+q+'" stroke="#3b0717" stroke-width="4" fill="none" stroke-linecap="round"/>';
+return '<svg viewBox="0 0 100 108" aria-hidden="true"><clipPath id="'+c+'"><path d="'+BODY[i]+'"/></clipPath><ellipse cx="34" cy="100" rx="13" ry="7" fill="'+DK[i]+'"/><ellipse cx="66" cy="100" rx="13" ry="7" fill="'+DK[i]+'"/>'+TOP[i]+'<path d="'+BODY[i]+'" fill="'+DK[i]+'"/><g clip-path="url(#'+c+')"><ellipse cx="40" cy="44" rx="46" ry="54" fill="'+COL[i]+'"/></g>'+eyes+mo+'</svg>'}
+
+function snd(k){if(!cfg.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+const f={ok:[523,659,784,1047],no:[220,165],tick:[880],tac:[330],win:[523,523,659,784,659,784,1047],est:[392,523]}[k];
+f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.24)})}catch(e){}}
+
+const maxN=()=>cfg.team?4:6,nm=i=>{const a=cfg.team?cfg.teams:cfg.names;return (a[i]||'').trim()||(cfg.team?'Squadra ':'Giocatore ')+(i+1)};
+const fmt=(v,u)=>u==='anno'?String(v):String(v).replace(/\B(?=(\d{3})+$)/g,'.');
+const mul=()=>S.r===S.rounds-1?2:1;
+const pts=(i,p)=>{p*=mul();S.p[i].s+=p;S.gain[i]=(S.gain[i]||0)+p;return p};
+
+function pick(key,len){let u=used[key]||[];if(u.length>=len)u=[];const free=[];for(let i=0;i<len;i++)if(u.indexOf(i)<0)free.push(i);
+used[key]=u;return free[Math.floor(Math.random()*free.length)]}
+function mark(key,k){(used[key]=used[key]||[]).push(k);put('sq-used',used)}
+
+function start(){const p=[];for(let i=0;i<cfg.n;i++)p.push({n:nm(i),s:0,j:1});
+S={ph:'turn',team:cfg.team,time:cfg.time,rounds:cfg.rounds,r:0,t:0,p:p,gain:{}};turn();go('turn')}
+function go(ph){S.ph=ph;typed='';render()}
+const ALT={'Patente':['sign'],'Geografia':['Geografia/valle','Geografia/mondo','flag','shape'],'Cinema e musica':['mel','mel','Cinema e musica/foto']};
+function media(cat){let K=ALT[cat]||[cat+'/foto'];if(!cfg.snd)K=K.filter(k=>k!=='mel');const k=K[Math.floor(Math.random()*K.length)];
+const L=k==='flag'?BANDIERE:k==='shape'?SAGOME:k==='mel'?MELODIE:k==='sign'?SEGNALI:FOTO[k],i=pick('m:'+k,L.length),x=L[i],q=k==='flag'?['Di quale Paese è questa bandiera?',x[1],x[0]]:k==='shape'?['Quale Paese ha questa forma?',x[1],i]:k==='mel'?['Quale brano è questo?',x[3],i]:k==='sign'?[x[1],x[2],i]:[x[1],x[2],x[0]];
+return {t:q[0],ok:q[1][0],a:mix(q[1]),use:['m:'+k,i],m:{k:k.indexOf('/')>0?'foto':k,v:q[2],h:x[3],f:x[4]}}}
+function make(cat,plain){if(!plain&&typeof FOTO!=='undefined'&&(ALT[cat]||FOTO[cat+'/foto'])&&Math.random()<.6)return media(cat);
+const k=pick(cat,QUIZ[cat].length),q=QUIZ[cat][k];return {t:q[0],ok:q[1],a:mix(q.slice(1)),use:[cat,k]}}
+// Il turno dopo si prepara in anticipo, così le foto sono già scaricate
+function prep(){if(!S.bag||!S.bag.length)S.bag=mix(CATS);const n={cat:S.bag.pop(),qs:{}};n.alt=mix(CATS.filter(c=>c!==n.cat))[0];[n.cat,n.alt].forEach(c=>{n.qs[c]=make(c)});warm(n.qs);return n}
+function warm(qs){const L=Object.keys(qs||{}).map(c=>qs[c].m).filter(m=>m&&m.k==='foto');L.forEach(m=>load(m,()=>{},()=>{}))}
+function turn(){const n=S.nx||prep();S.cat=n.cat;S.alt=n.alt;S.qs=n.qs;S.nx=null;S.w=0}
+function ask(cat,plain){const q=!plain&&S.qs&&S.qs[cat]||make(cat,plain);S.qs=null;S.gain={};mark(q.use[0],q.use[1]);
+S.q={cat:cat,t:q.t,ok:q.ok,a:q.a,bad:[],by:S.t,steal:0,m:q.m};if(!S.nx)S.nx=prep();go('q')}
+function answer(a){const q=S.q,good=a===q.ok;stop();
+if(good){let p=q.steal?50:100+(S.time?Math.round(left/S.time*5)*10:0);q.won=q.by;q.pts=pts(q.by,p);snd('ok');return go('qres')}
+if(a)q.bad.push(a);snd('no');q.late=!a;
+if(!q.steal){q.steal=1;q.first=q.by;q.by=(q.by+1)%S.p.length;return go('steal')}
+q.won=-1;go('qres')}
+function next(){S.gain={};S.t++;
+if(S.t<S.p.length){turn();return go('turn')};newEst()}
+function newEst(){const k=pick('est',EST.length),n=S.p.length;mark('est',k);S.t=0;S.gain={};S.e={k:k,o:S.p.map((x,i)=>(i+S.r)%n),g:[]};snd('est');go('est0')}
+function guess(){const e=S.e;if(!typed)return note('Scrivi prima un numero');const v=+typed;
+if(e.g.some(g=>g.v===v))return note('Numero già detto: scegline un altro');
+e.g.push({i:e.o[e.g.length],v:v});if(e.g.length<S.p.length)return go('est');
+const R=EST[e.k][1];e.g.forEach(g=>g.d=Math.abs(g.v-R));e.g.sort((a,b)=>a.d-b.d);
+const d1=e.g[0].d,rest=e.g.filter(g=>g.d>d1),d2=rest.length?rest[0].d:-1;
+e.g.forEach(g=>{g.p=g.d===d1?pts(g.i,150+(d1===0?100:0)):g.d===d2&&S.p.length>2?pts(g.i,50):0});snd('ok');go('eres')}
+function nextRound(){S.gain={};S.t=0;S.r++;if(S.r>=S.rounds){snd('win');go('end')}else{turn();go('turn')}}
+const note=t=>{const m=$('msg');if(m)m.textContent=t};
+function key(d){if(d==='<')typed=typed.slice(0,-1);else if(typed.length<9)typed=(typed==='0'?'':typed)+d;$('num').textContent=typed?fmt(typed,EST[S.e.k][2]):'?';note('')}
+
+// Foto e melodie
+const IMG={};
+let wait=0,mg=null;
+// Le foto stanno nella cartella foto/ del sito; Wikimedia è solo la riserva
+function load(m,ok,ko){const n=m.v;let e=IMG[n];if(!e){e=IMG[n]={i:new Image(),st:0,cb:[]};
+const U=(m.f?['foto/'+m.f+'.jpg']:[]).concat(m.h?[WIKI(m.v,m.h,960),WIKI(m.v,m.h)]:[]),end=st=>{e.st=st;const L=e.cb;e.cb=[];if(st===2)delete IMG[n];L.forEach(f=>st===1?f[0](e.i):f[1]())};
+const go=()=>{const u=U.shift();if(u)e.i.src=u;else setTimeout(()=>end(2),0)};e.i.onload=()=>end(1);e.i.onerror=go;e.cb.push([ok,ko]);return go()}
+if(e.st===1)ok(e.i);else e.cb.push([ok,ko])}
+function paint(i){const c=$('cv');if(!c)return;const w=960,h=Math.round(w*i.naturalHeight/i.naturalWidth);c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);$('cw').textContent=''}
+function hush(){if(mg){try{mg.gain.cancelScheduledValues(0);mg.gain.value=0;mg.disconnect()}catch(e){}mg=null}}
+function tune(i){hush();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();mg=ac.createGain();mg.gain.value=.9;mg.connect(ac.destination);
+const b=60/MELODIE[i][1],st={C:0,D:2,E:4,F:5,G:7,A:9,B:11};let t=ac.currentTime+.25;
+MELODIE[i][2].split(' ').forEach(z=>{const p=z.split(':'),d=+p[1]*b,n=p[0];if(n!=='r'){const m=st[n[0]]+(n[1]==='#'?1:0)+12*(+n[n.length-1]+1),f=440*Math.pow(2,(m-69)/12);
+[[1,.2,'triangle'],[2,.05,'sine'],[3,.02,'sine']].forEach(h=>{const o=ac.createOscillator(),g=ac.createGain();o.type=h[2];o.frequency.value=f*h[0];g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(h[1],t+.015);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.18,d*1.05));o.connect(g);g.connect(mg);o.start(t);o.stop(t+d*1.1+.2)})}t+=d})}catch(e){}}
+function pic(m,done){if(m.k==='flag')return '<div class="pic"><img alt="" src="flags/'+m.v+'.svg"></div>';
+if(m.k==='shape')return '<div class="pic"><svg viewBox="0 0 400 300" aria-hidden="true"><path d="'+SAGOME[m.v][0]+'" fill="#ffd23f"/></svg></div>';
+if(m.k==='sign')return '<div class="pic">'+SEGNALI[m.v][0]+'</div>';
+return '<div class="pic"><canvas id="cv" width="960" height="640"></canvas><span id="cw">Arriva la foto...</span></div>'}
+const HEAR='<button class="hear" data-a="hear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l11-2v14a3.5 3 0 1 1-2-2.700V7l-7 1.300V18a3.500 3 0 1 1-2-2.700Z" fill="#062b2c"/></svg>Riascolta</button>';
+// Disposizione comune: a sinistra l'immagine, a destra domanda e risposte
+function lay(m,head,ans,foot){return m&&m.k!=='mel'?'<div class="duo">'+pic(m)+'<div>'+head+ans+(foot||'')+'</div></div>':head+(m?HEAR:'')+ans+(foot||'')}
+function begin(){const q=S.q,m=q.m,sec=q.steal&&S.time?Math.min(15,S.time):S.time;
+if(!m||m.k!=='foto'){if(m&&m.k==='mel')tune(m.v);return clock(sec)}
+// Il tempo parte solo quando la foto è sullo schermo
+left=sec;let on=0;const here=()=>S.q===q&&S.ph==='q',box=main.querySelector('.ans');box.style.visibility='hidden';
+const no=()=>{if(on||!here())return;on=1;if(q.steal){box.style.visibility='';clock(sec)}else ask(q.cat,true)};
+wait=setTimeout(no,9000);load(m,i=>{if(on||!here())return;on=1;clearTimeout(wait);paint(i);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!here())return;box.style.visibility='';const f=box.querySelector('button:not([disabled])');if(f&&!paused)f.focus({preventScroll:true});lock=Date.now()+200;clock(sec)}))},no)}
+
+function stop(){hush();spT.forEach(clearTimeout);spT=[];clearTimeout(wait);clearInterval(tick);tick=0;bar.style.visibility='hidden'}
+function clock(sec){clearInterval(tick);if(!sec)return;left=sec;let last=Date.now(),beep=6;bar.style.visibility='visible';fill.style.transform='scaleX(1)';
+tick=setInterval(()=>{const n=Date.now();if(!paused)left-=(n-last)/1000;last=n;fill.style.transform='scaleX('+Math.max(0,left/sec)+')';
+if(left<beep-1&&left>0){beep--;snd('tick')}if(left<=0){left=0;answer(null)}},100)}
+
+const btn=(act,t,c,arg)=>'<button data-a="'+act+'"'+(arg!=null?' data-v="'+esc(arg)+'"':'')+(c?' class="'+c+'"':'')+'>'+esc(t)+'</button>';
+const seg=(k,l,o)=>'<div class="opt"><b>'+l+'</b><div class="seg">'+o.map(x=>'<button data-a="set" data-k="'+k+'" data-v="'+x[0]+'" aria-pressed="'+(cfg[k]===x[0])+'" class="'+(cfg[k]===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div></div>';
+const V={
+home:()=>'<h1>Serata quiz</h1><p class="sub">Gira la ruota, rispondi e ruba i punti agli altri. Un jolly a testa per cambiare categoria.</p><div class="opts">'+
+seg('team','Come giocate',[[0,'Tutti contro tutti'],[1,'A squadre']])+
+seg('n',cfg.team?'Squadre':'Giocatori',Array.from({length:maxN()-1},(x,i)=>[i+2,i+2]))+
+seg('rounds','Giri',[[3,'3'],[5,'5'],[8,'8']])+seg('time','Tempo per rispondere',[[20,'20 s'],[30,'30 s'],[0,'Senza']])+
+'</div><div class="row">'+btn('start','Si gioca!','go')+(saved?btn('resume','Riprendi la partita'):'')+'</div><p class="sub">I nomi si cambiano qui sotto, sui podi. <a href="crediti.html" style="color:inherit">Crediti delle foto</a></p>',
+turn:()=>'<div class="duo"><div class="whl"><b></b>'+wheel()+'</div><div id="side">'+side()+'</div></div>',
+q:()=>lay(S.q.m,'<p class="sub">'+esc(S.q.cat)+(S.q.steal?', '+esc(S.p[S.q.by].n)+' prova a rubare':'')+'</p><h2>'+esc(S.q.t)+'</h2>','<div class="ans">'+S.q.a.map(a=>S.q.bad.indexOf(a)>=0?'<button disabled class="no">'+esc(a)+'</button>':btn('ans',a,'',a)).join('')+'</div>'),
+steal:()=>'<p class="sub">'+(S.q.late?'Tempo scaduto!':'Risposta sbagliata!')+'</p><h1>'+esc(S.p[S.q.by].n)+' può rubare</h1><p class="sub">'+50*mul()+' punti se indovina. Passate il telecomando.</p><div class="row">'+btn('steal','Ci provo','go')+'</div>',
+qres:()=>{const q=S.q;return lay(q.m,'<p class="sub">'+esc(q.t)+'</p><h1'+(q.m&&q.m.k!=='mel'?' class="sm"':'')+'>'+(q.won>=0?esc(S.p[q.won].n)+' +'+q.pts:'Nessuno ha indovinato')+'</h1>','<div class="ans">'+q.a.map(a=>'<button disabled class="'+(a===q.ok?'yes':'no')+'">'+esc(a)+'</button>').join('')+'</div>','<div class="row">'+btn('next','Avanti','go')+'</div>')},
+est0:()=>'<p class="sub">Tocca a tutti</p><h1>La stima</h1><p class="sub">Ognuno dice un numero: chi si avvicina di più vince '+150*mul()+' punti.'+(S.p.length>2?' Il secondo ne prende '+50*mul()+'.':'')+' Numero esatto: altri '+100*mul()+'.</p><div class="row">'+btn('est','Fuori la domanda','go')+'</div>',
+est:()=>{const e=S.e,q=EST[e.k];return '<div class="est"><div><h2>'+esc(q[0])+'</h2><p class="sub">Risponde '+esc(S.p[e.o[e.g.length]].n)+'</p><ul class="list">'+e.g.map(g=>'<li><span>'+esc(S.p[g.i].n)+'</span><b>'+fmt(g.v,q[2])+'</b></li>').join('')+'</ul></div><div><div class="num big" id="num">?</div><p style="text-align:center">'+q[2]+'</p><div class="pad">'+[1,2,3,4,5,6,7,8,9].map(d=>btn('dig',d,'',d)).join('')+btn('dig','Canc','','<')+btn('dig',0,'',0)+btn('guess','OK','ok')+'</div><p class="msg" id="msg" role="status"></p></div></div>'},
+eres:()=>{const e=S.e,q=EST[e.k];return '<p class="sub">'+esc(q[0])+'</p><h1>'+fmt(q[1],q[2])+(q[2]==='anno'?'':' '+q[2])+'</h1><ul class="list'+(e.g.length>3?' two':'')+'">'+e.g.map(g=>'<li class="'+(g.d===e.g[0].d?'win':'')+'"><span>'+esc(S.p[g.i].n)+': '+fmt(g.v,q[2])+'</span><b>'+(g.p?'+'+g.p:'0')+'</b></li>').join('')+'</ul><div class="row">'+btn('round',S.r===S.rounds-1?'Chi ha vinto?':S.r===S.rounds-2?'Ultimo giro, punti doppi':'Prossimo giro','go')+'</div>'},
+end:()=>{const m=Math.max.apply(null,S.p.map(p=>p.s)),w=S.p.map((p,i)=>i).filter(i=>S.p[i].s===m);
+return '<div class="hero">'+pet(w[0],'joy')+'</div><h1>'+(w.length>1?'Pareggio: '+w.map(i=>esc(S.p[i].n)).join(' e '):'Vince '+esc(S.p[w[0]].n)+'!')+'</h1><p class="sub">'+m+' punti</p><div class="row">'+btn('start','Rivincita','go')+btn('home','Cambia giocatori')+'</div>'+
+Array.from({length:22},(x,i)=>'<i class="cf" style="left:'+(i*4.6)+'%;background:'+COL[i%6]+';animation-delay:-'+(i*37%40)/10+'s"></i>').join('')}};
+
+// Ruota: la categoria è già scelta (così le foto sono pronte), la ruota ci si ferma sopra
+const SHORT={'Scienza e natura':'Scienza','Cinema e musica':'Cinema'},DEG=360/CATS.length;let ang=0,spT=[];
+function wheel(){const a=DEG*Math.PI/360,x=(100*Math.sin(a)).toFixed(2),y=(-100*Math.cos(a)).toFixed(2);if(S.w===2)ang=-CATS.indexOf(S.cat)*DEG;
+return '<svg id="wh" viewBox="-104 -104 208 208" aria-hidden="true" style="transform:rotate('+ang+'deg)"><circle r="103" fill="#fff0e4"/>'+CATS.map((c,i)=>'<g transform="rotate('+i*DEG+')"><path d="M0 0L-'+x+' '+y+'A100 100 0 0 1 '+x+' '+y+'Z" fill="'+COL[i%6]+'"/><text transform="rotate(-90)" x="87" y="4" text-anchor="end">'+(SHORT[c]||c)+'</text></g>').join('')+'<circle r="17" fill="#fff0e4"/><circle r="9" fill="#7a1030"/></svg>'}
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500L15.200 8.600L22.800 9.400L17.100 14.500L18.700 22L12 18.100L5.300 22L6.900 14.500L1.200 9.400L8.800 8.600Z" fill="#ff7a59"/></svg>';
+const jol=p=>p.j==null?1:p.j;
+function side(){const p=S.p[S.t];if(S.w===2)return '<p class="sub">'+esc(p.n)+', è uscito</p><h1>'+esc(S.cat)+'</h1><div class="row">'+btn('cat','Alla domanda','go',S.cat)+'</div>'+(jol(p)&&S.alt?'<div class="row"><button class="jo" data-a="jolly">'+STAR+'Usa il jolly: cambia categoria</button></div>':'');
+return '<p class="sub">'+(S.team?'Passate il telecomando alla squadra':'Passa il telecomando a')+'</p><h1>'+esc(p.n)+'</h1><div class="row">'+(S.w===1?'<button class="go" disabled>Gira...</button>':btn('spin','Gira la ruota!','go'))+'</div>'}
+function spin(){const w=$('wh'),me=S,quick=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,T=quick?300:3800;S.w=1;$('side').innerHTML=side();
+const goal=-CATS.indexOf(S.cat)*DEG+(Math.random()-.5)*DEG*.6;ang=goal+360*Math.ceil((ang-goal)/360+4);w.getBoundingClientRect();w.style.transition='transform '+T/1000+'s cubic-bezier(.12,.7,.15,1)';w.style.transform='rotate('+ang+'deg)';
+if(!quick)for(let i=0;i<20;i++)spT.push(setTimeout(()=>snd('tac'),T*Math.pow(i/20,2.2)));
+spT.push(setTimeout(()=>{if(S!==me||S.ph!=='turn')return;S.w=2;put('sq-game',saved=S);snd('est');$('side').innerHTML=side();lock=Date.now()+350;const f=main.querySelector('.go');if(f&&!paused)f.focus({preventScroll:true})},T+100))}
+function jolly(){const p=S.p[S.t];if(!jol(p)||!S.alt)return;p.j=0;S.cat=S.alt;S.alt=null;stage();spin()}
+
+function stage(){const home=S.ph==='home',P=home?Array.from({length:cfg.n},(x,i)=>({n:nm(i),s:0})):S.p,m=Math.max.apply(null,P.map(p=>p.s).concat(1));
+const act=S.ph==='turn'?S.t:S.ph==='q'||S.ph==='steal'?S.q.by:S.ph==='est'?S.e.o[S.e.g.length]:-1;
+who.className=home?'edit':'';
+who.innerHTML=P.map((p,i)=>{const mood=S.ph==='end'?(p.s===m?'joy':'sad'):S.ph==='qres'||S.ph==='eres'?(S.gain[i]?'joy':S.ph==='qres'&&(S.q.first===i||S.q.by===i)?'sad':''):S.ph==='steal'&&S.q.first===i?'sad':'';
+return '<div class="pl'+(i===act?' on':'')+'">'+pet(i,mood)+(home?'<div class="pod"><input id="nm'+i+'" data-i="'+i+'" maxlength="12" autocomplete="off" aria-label="Nome '+(i+1)+'" placeholder="'+esc((cfg.team?'Squadra ':'Giocatore ')+(i+1))+'" value="'+esc((cfg.team?cfg.teams:cfg.names)[i]||'')+'"></div>':
+'<div class="pod" style="min-height:'+(3.6+2.4*p.s/m).toFixed(2)+'rem"><span>'+esc(p.n)+'</span><b class="big">'+p.s+(S.ph!=='end'&&jol(p)?STAR.replace('<svg','<svg class="jk"'):'')+'</b></div>')+'</div>'}).join('')}
+
+function render(keep){stop();if(S.ph==='turn'){if(!S.cat||CATS.indexOf(S.cat)<0)turn();if(S.w===1)S.w=0}lock=Date.now()+(keep?0:350);$('app').className=S.ph==='turn'?'turno':'';main.innerHTML=V[S.ph]();stage();
+$('info').textContent=S.ph==='home'?'':S.ph==='end'?'Fine partita':'Giro '+(S.r+1)+' di '+S.rounds+(mul()>1?', punti doppi':'');
+$('bmenu').style.display=S.ph==='home'||S.ph==='end'?'none':'';$('bhome').style.display=S.ph==='home'||S.ph==='end'?'':'none';
+$('pskip').style.display=/^(q|steal|est0|est)$/.test(S.ph)?'':'none';
+if(S.ph==='q')begin();if(S.ph==='turn')warm(S.qs);
+if(S.ph==='qres'&&S.q.m&&S.q.m.k==='foto')load(S.q.m,paint,()=>{});
+if(S.ph!=='home')put('sq-game',saved=S.ph==='end'?null:S);
+const f=keep?main.querySelector(keep):S.ph==='est'?main.querySelector('[data-v="5"]'):S.ph==='q'?main.querySelector('.ans button:not([disabled])'):main.querySelector('.go')||main.querySelector('button:not([disabled])');
+if(f)f.focus({preventScroll:true});if(!keep)window.scrollTo(0,0)}
+
+function menu(on){paused=on;if(on)hush();pop.className=on?'show':'';if(on)$('presume').focus();else{const f=main.querySelector('.go,button:not([disabled])');if(f)f.focus()}}
+const act={start:start,resume:()=>{S=saved;render()},home:()=>go('home'),
+set:b=>{const k=b.dataset.k;cfg[k]=+b.dataset.v;cfg.n=Math.min(cfg.n,maxN());put('sq-cfg',cfg);render('[data-k="'+k+'"][data-v="'+cfg[k]+'"]')},
+cat:b=>ask(b.dataset.v),spin:spin,jolly:jolly,hear:()=>tune(S.q.m.v),ans:b=>answer(b.dataset.v),steal:()=>go('q'),next:next,est:()=>go('est'),dig:b=>key(b.dataset.v),guess:guess,round:nextRound};
+main.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b&&Date.now()>=lock)act[b.dataset.a](b)});
+who.addEventListener('input',e=>{(cfg.team?cfg.teams:cfg.names)[+e.target.dataset.i]=e.target.value;put('sq-cfg',cfg)});
+$('bmenu').onclick=()=>menu(true);$('bhome').onclick=$('phome').onclick=()=>{location.href='../'};$('presume').onclick=()=>menu(false);
+$('pquit').onclick=()=>{menu(false);saved=null;put('sq-game',null);go('home')};
+$('pskip').onclick=()=>{menu(false);if(S.ph==='q'||S.ph==='steal'){const c=S.q.cat;ask(c)}else newEst()};
+const lab=()=>$('bsnd').textContent='Suoni: '+(cfg.snd?'sì':'no');lab();
+$('bsnd').onclick=()=>{cfg.snd=cfg.snd?0:1;put('sq-cfg',cfg);lab();snd('ok')};
+if(!document.fullscreenEnabled)$('bfull').style.display='none';
+$('bfull').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{$('bfull').style.display='none'})};
+
+// Telecomando: frecce, OK, numeri, Indietro (461 sui TV LG)
+function move(dx,dy){const root=pop.className?pop:document,L=Array.prototype.filter.call(root.querySelectorAll('button:not([disabled]),input'),b=>b.offsetParent),c=document.activeElement;
+if(L.indexOf(c)<0){if(L[0])L[0].focus();return}
+const a=c.getBoundingClientRect();let best=null,bs=1e9;
+L.forEach(b=>{if(b===c)return;const r=b.getBoundingClientRect();
+const main=dx?(dx>0?r.left-a.right:a.left-r.right):(dy>0?r.top-a.bottom:a.top-r.bottom);if(main<-6)return;
+const gap=dx?Math.max(0,r.top-a.bottom,a.top-r.bottom):Math.max(0,r.left-a.right,a.left-r.right),off=dx?Math.abs(r.top+r.height/2-a.top-a.height/2):Math.abs(r.left+r.width/2-a.left-a.width/2);
+if(dx&&gap>0)return;const s=main+gap*2+off*.3;if(s<bs){bs=s;best=b}});
+if(best){best.focus();best.scrollIntoView({block:'nearest'})}}
+document.addEventListener('keydown',e=>{const k=e.keyCode,inp=e.target.tagName==='INPUT';
+if(k>=37&&k<=40){if(inp&&(k===37||k===39)&&e.target.value)return;e.preventDefault();return move(k===37?-1:k===39?1:0,k===38?-1:k===40?1:0)}
+if(k===13&&e.repeat)return e.preventDefault();
+if(inp){if(k===13){e.preventDefault();e.target.blur();const g=main.querySelector('.go');if(g)g.focus()}return}
+if(k===461||k===27){if(S.ph!=='home'&&S.ph!=='end'){e.preventDefault();menu(!pop.className)}return}
+if(S.ph==='est'&&!pop.className){const d=k>=48&&k<=57?k-48:k>=96&&k<=105?k-96:-1;if(d>=0){key(String(d));e.preventDefault()}else if(k===8){key('<');e.preventDefault()}}});
+
+const boot=d=>{if(d&&d.S&&V[d.S.ph])S=d.S;render()};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({S:S}));
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>

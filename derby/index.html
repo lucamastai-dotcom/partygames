@@ -64,8 +64,8 @@ button:focus,input:focus{outline:.28rem solid var(--sun);outline-offset:.18rem}b
 .win svg.cav,.hero svg{width:11rem;height:auto;overflow:visible}.tal div{grid-template-columns:2.4rem 1fr auto}.tal .big{white-space:nowrap}
 @media(max-width:899px){.lob{grid-template-columns:minmax(0,1fr);justify-items:center;gap:1rem}.qr{width:13rem}.cor{grid-template-columns:5rem 1fr 1rem}.fin{right:1rem}.cor .nm b{display:none}.cor .nm{padding-left:.4rem;font-size:.9rem}#tele{font-size:1rem}.via{margin-right:4.6rem}}
 </style></head><body>
-<div id="app"><header id="top"><span id="info"></span><nav><button id="bfull">Schermo intero</button><button id="bsnd">Suoni: sì</button><button id="bmenu">Menu</button></nav></header><main id="main"></main><footer id="stage"><div id="who"></div></footer></div>
-<div id="pop" role="dialog" aria-label="Menu"><div><h2>Pausa</h2><button class="go" id="presume">Riprendi</button><button id="pquit">Torna alla stanza</button><button id="pnew">Crea una stanza nuova</button></div></div>
+<div id="app"><header id="top"><span id="info"></span><nav><button id="bhome">Altri giochi</button><button id="bfull">Schermo intero</button><button id="bsnd">Suoni: sì</button><button id="bmenu">Menu</button></nav></header><main id="main"></main><footer id="stage"><div id="who"></div></footer></div>
+<div id="pop" role="dialog" aria-label="Menu"><div><h2>Pausa</h2><button class="go" id="presume">Riprendi</button><button id="pquit">Torna alla stanza</button><button id="pnew">Crea una stanza nuova</button><button id="phome">Altri giochi</button></div></div>
 <script src="../chi/mqtt.min.js"></script><script src="../chi/qrcode.js"></script><script src="../chi/comune.js?v=2"></script><script src="cavallo.js?v=1"></script>
 <script>
 {
@@ -112,13 +112,13 @@ function stage(){if(S.ph==='count'||S.ph==='run'){who.innerHTML='';return}const 
 function refresh(){stage();if(S.ph==='lobby'){$('lt').innerHTML=lobTxt();const g=main.querySelector('.go'),d=!live().length;if(g.disabled!==d){g.disabled=d;if(!d&&!pop.className)g.focus({preventScroll:true})}}const n=$('nt');if(n)n.textContent=netTxt()}
 function render(keep){tm.forEach(clearTimeout);tm=[];lock=Date.now()+350;$('app').className=S.ph==='count'||S.ph==='run'?'gara':'';
 if(S.ph==='run'&&$('pista')){const v=$('via3');if(v)v.remove()}else main.innerHTML=V[S.ph]();stage();if(S.ph==='lobby')main.querySelector('.go').disabled=!live().length;
-$('info').textContent=S.ph==='lobby'?'':S.ph==='end'?'Fine':'Gara '+S.r+' di '+S.R+', stanza '+S.code;$('bmenu').style.display=S.ph==='lobby'?'none':'';if(S.ph==='count')conto();
+$('info').textContent=S.ph==='lobby'?'':S.ph==='end'?'Fine':'Gara '+S.r+' di '+S.R+', stanza '+S.code;$('bmenu').style.display=S.ph==='lobby'?'none':'';$('bhome').style.display=S.ph==='lobby'?'':'none';if(S.ph==='count')conto();
 const f=keep?main.querySelector(keep):main.querySelector('.go:not([disabled])')||(S.ph==='lobby'?main.querySelector('button:not([disabled])'):null);if(f)f.focus({preventScroll:true});else if(document.activeElement)document.activeElement.blur();if(!keep)window.scrollTo(0,0)}
 function conto(){const e=$('via3'),t=(d,x)=>tm.push(setTimeout(()=>{e.textContent=x;snd('tac')},d));t(1000,'3');t(2000,'2');t(3000,'1');tm.push(setTimeout(()=>{t0=Date.now();Object.keys(bot).forEach(i=>bot[i].at=t0+1500+Math.random()*2500);snd('via');go('run');dire('Partiti!',1)},4000))}
 function menu(o){pop.className=o?'show':'';const f=o?$('presume'):main.querySelector('.go');if(f)f.focus()}
 const act={start:start,lob:()=>go('lobby'),set:b=>{const k=b.dataset.k;cfg[k]=+b.dataset.v;put('gd-cfg',cfg);render('[data-k="'+k+'"][data-v="'+cfg[k]+'"]')},next:next};
 main.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b&&!b.disabled&&Date.now()>=lock)act[b.dataset.a](b)});
-$('bmenu').onclick=()=>menu(true);$('presume').onclick=()=>menu(false);$('pquit').onclick=()=>{menu(false);go('lobby')};
+$('bmenu').onclick=()=>menu(true);$('bhome').onclick=$('phome').onclick=()=>{location.href='../'};$('presume').onclick=()=>menu(false);$('pquit').onclick=()=>{menu(false);go('lobby')};
 $('pnew').onclick=()=>{menu(false);if(net)net.close();net=null;up=0;born=Date.now();seen={};S={code:rnd(6,AZ),ph:'lobby',p:[]};render();connect()};
 const lab=()=>$('bsnd').textContent='Suoni: '+(cfg.snd?'sì':'no');lab();$('bsnd').onclick=()=>{cfg.snd=cfg.snd?0:1;put('gd-cfg',cfg);lab();if(!cfg.snd&&window.speechSynthesis)speechSynthesis.cancel();snd('ok')};
 if(!document.fullscreenEnabled)$('bfull').style.display='none';$('bfull').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{$('bfull').style.display='none'})};
