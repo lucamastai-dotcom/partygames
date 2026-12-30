@@ -91,8 +91,7 @@ const FOTO={
 ["Brascaa.jpg","Quale rifugio della Val Codera è questo?",["Brasca","Gianetti","Omio","Chiavenna"],"8/80"],
 ["Capanna_Sasc_Furä_-_panoramio.jpg","Quale capanna, base per lo spigolo nord del Badile, è questa?",["Sasc Furä","Sciora","Albigna","Forno"],"4/41"],
 ["Rifugio_Chiavenna.jpg","Quale rifugio dell'Alpe Angeloga è questo?",["Chiavenna","Brasca","Omio","Gianetti"],"1/11"],
-["Outside_of_Rifugio_Forcola_1838_m.a.s.l._Valchiavenna_-_(Sondrio)_Lombardy_-_Italy._13-10-2019.jpg","Quale rifugio della Valchiavenna è questo?",["Forcola","Brasca","Chiavenna","Omio"],"3/38"],
-["\"Dietro\"_il_Bivacco_Valli.jpg","Vicino a quale bivacco è stata scattata questa foto?",["Valli","Petazzi","Suretta","Pedroni-Del Prà"],"b/b1"]],
+["Outside_of_Rifugio_Forcola_1838_m.a.s.l._Valchiavenna_-_(Sondrio)_Lombardy_-_Italy._13-10-2019.jpg","Quale rifugio della Valchiavenna è questo?",["Forcola","Brasca","Chiavenna","Omio"],"3/38"]],
 "Storia/foto":[
 ["Palazzo_Vertemate_Franchi-01.jpg","Quale palazzo di Piuro, scampato alla frana del 1618, è questo?",["Vertemate Franchi","Castelmur","Salis","Balbiani"],"b/b2"],
 ["ChiavennaSLorenzo3.JPG","A quale santo è dedicata la collegiata di Chiavenna?",["San Lorenzo","San Fedele","San Giacomo","San Bernardino"],"c/c2"],

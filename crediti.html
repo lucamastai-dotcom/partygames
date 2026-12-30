@@ -3,7 +3,7 @@
 <style>*{box-sizing:border-box;min-width:0}body{margin:0;padding:24px 4vw;background:#7a1030;color:#fff0e4;font:16px/1.4 Nunito,Arial,sans-serif}h1{color:#ffd23f;margin:0 0 8px}a{color:#ffd23f}#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:20px}figure{margin:0;background:#560a21;border-radius:10px;overflow:hidden}img{width:100%;height:150px;object-fit:cover;display:block}figcaption{padding:8px 10px;font-size:14px;overflow-wrap:anywhere}</style></head>
 <body><h1>Crediti</h1><p><a href="./">Torna al gioco</a>. Attenzione: qui sotto si vedono le risposte.</p>
 <p>Foto da Wikimedia Commons, con autore e licenza di ciascuna. Bandiere: flag-icons (licenza MIT). Sagome dei Paesi: Natural Earth. Nel gioco le foto vengono mostrate a quadretti e ridimensionate.</p><p id="s"></p><div id="g"></div>
-<script src="media.js?v=3"></script><script>
+<script src="media.js?v=4"></script><script>
 {const g=document.getElementById('g'),L=[].concat(...Object.values(FOTO)),norm=s=>s.replace(/_/g,' ');let bad=[];
 const el=L.map(x=>{const f=document.createElement('figure'),i=new Image,c=document.createElement('figcaption');i.loading='lazy';i.alt='';i.onerror=()=>{i.onerror=null;i.src=WIKI(x[0],x[3])};i.src=WIKI(x[0],x[3],330);c.textContent=x[2][0];f.append(i,c);g.append(f);return c});
 (async()=>{for(let k=0;k<L.length;k+=40){const r=await(await fetch('https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=Artist|LicenseShortName&titles='+encodeURIComponent(L.slice(k,k+40).map(x=>'File:'+x[0]).join('|')))).json();
