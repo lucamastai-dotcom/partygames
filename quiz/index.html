@@ -448,7 +448,61 @@ const EST=[
 ['In che anno è stata fondata la LEGO?',1932,'anno'],['Quanto è lungo il Canale di Suez?',193,'chilometri'],
 ['In che anno uscì "Biancaneve e i sette nani" della Disney?',1937,'anno'],['Quanto è alta la Statua della Libertà, basamento compreso?',93,'metri'],
 ['Quanti elementi ha la tavola periodica?',118,'elementi'],['Quante vertebre ha il collo di una giraffa?',7,'vertebre'],
-['In che anno è stata fondata Google?',1998,'anno'],['In che anno fu completata l\'Autostrada del Sole?',1964,'anno']];
+['In che anno è stata fondata Google?',1998,'anno'],['In che anno fu completata l\'Autostrada del Sole?',1964,'anno'],
+["In che anno fu proclamato il Regno d'Italia?",1861,"anno"],
+["In che anno cominciò la Rivoluzione francese?",1789,"anno"],
+["In che anno l'uomo mise piede sulla Luna?",1969,"anno"],
+["In che anno fu incoronato imperatore Carlo Magno?",800,"anno"],
+["In che anno nacque Dante Alighieri?",1265,"anno"],
+["In che anno morì Napoleone Bonaparte?",1821,"anno"],
+["In che anno fu assassinato Giulio Cesare, avanti Cristo?",44,"anno"],
+["In che anno la RAI cominciò le trasmissioni televisive regolari?",1954,"anno"],
+["In che anno è nata la Vespa della Piaggio?",1946,"anno"],
+["In che anno uscì il primo Star Wars al cinema?",1977,"anno"],
+["In che anno uscì il primo Toy Story?",1995,"anno"],
+["In che anno Milano ospitò l'Expo dedicata al cibo?",2015,"anno"],
+["In che anno Torino ospitò le Olimpiadi invernali?",2006,"anno"],
+["In che anno l'Italia vinse i Mondiali di calcio in Spagna?",1982,"anno"],
+["In che anno fu fondata la Ferrari come casa automobilistica?",1947,"anno"],
+["In che anno finì la Seconda guerra mondiale?",1945,"anno"],
+["In che anno esplose il reattore di Chernobyl?",1986,"anno"],
+["In che anno uscì il primo libro di Harry Potter in inglese?",1997,"anno"],
+["In che anno è nato YouTube?",2005,"anno"],
+["In che anno fu inaugurata la Torre Eiffel?",1889,"anno"],
+["Quanti minuti ci sono in un giorno?",1440,"minuti"],
+["Quanti secondi ci sono in un'ora?",3600,"secondi"],
+["Quante ore ci sono in una settimana?",168,"ore"],
+["Quante ore ci sono in un anno non bisestile?",8760,"ore"],
+["Quanti secondi ci sono in un giorno?",86400,"secondi"],
+["Quante caselle ha una scacchiera?",64,"caselle"],
+["Quante carte ci sono in due mazzi da ramino, jolly compresi?",108,"carte"],
+["Quanti numeri ha la roulette francese, zero compreso?",37,"numeri"],
+["Quanti punti ci sono in tutto sulle facce di un dado?",21,"punti"],
+["Quanti quadretti colorati si vedono su un cubo di Rubik classico?",54,"quadretti"],
+["Quanti cromosomi ha una cellula del corpo umano?",46,"cromosomi"],
+["Quante stelle ci sono sulla bandiera degli Stati Uniti?",50,"stelle"],
+["Quante strisce ci sono sulla bandiera degli Stati Uniti?",13,"strisce"],
+["Quanti metri è lunga una piscina olimpionica?",50,"metri"],
+["A quanti centimetri da terra è il canestro da basket?",305,"centimetri"],
+["Quanto è larga una porta da calcio, in centimetri?",732,"centimetri"],
+["A quanti metri dalla porta è il dischetto del rigore?",11,"metri"],
+["Quanti gradi Fahrenheit servono per far bollire l'acqua?",212,"gradi"],
+["Quanto è alto, più o meno, il Monte Bianco?",4806,"metri"],
+["Quanto è alto il Kilimangiaro?",5895,"metri"],
+["Quanti metri al secondo percorre il suono nell'aria a 20 gradi?",343,"metri"],
+["Quanti chilometri misura il diametro della Luna?",3474,"chilometri"],
+["Quanti chilometri misura il diametro della Terra?",12742,"chilometri"],
+["In quanti giorni Mercurio gira intorno al Sole?",88,"giorni"],
+["In quanti giorni terrestri Marte gira intorno al Sole?",687,"giorni"],
+["Quanti metri è lungo un miglio marino?",1852,"metri"],
+["Quanti metri è lungo un miglio terrestre?",1609,"metri"],
+["Quante novelle ci sono nel Decameron?",100,"novelle"],
+["Quanti anni durò davvero la Guerra dei cent'anni?",116,"anni"],
+["Quanti anni regnò la regina Elisabetta II?",70,"anni"],
+["Quanti Stati confinano con l'Italia, Vaticano e San Marino compresi?",6,"Stati"],
+["Quante corde ha di solito un'arpa da concerto?",47,"corde"],
+["Quanti metri è alta la Mole Antonelliana?",167,"metri"],
+["In quanti giorni, nel romanzo di Verne, si fa il giro del mondo?",80,"giorni"]];
 </script>
 <script>
 {
@@ -458,7 +512,9 @@ const get=(k,d)=>{try{return JSON.parse((localStorage.getItem(k)||'null').replac
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
 const CATS=Object.keys(QUIZ);
-let cfg=get('sq-cfg',{team:0,n:3,rounds:5,time:30,names:[],teams:[],snd:1}),used=get('sq-used',{}),saved=get('sq-game',null);
+let cfg=get('sq-cfg',{team:0,n:3,rounds:5,time:30,names:[],teams:[],snd:1}),visti=get('sq-visti',null),saved=get('sq-game',null);
+if(saved&&saved.nx&&Object.keys(saved.nx.qs).some(c=>typeof saved.nx.qs[c].use!=='string'))saved.nx=null;if(saved&&saved.qs&&Object.keys(saved.qs).some(c=>typeof saved.qs[c].use!=='string'))saved.qs=null;
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 let S={ph:'home'},typed='',lock=0,tick=0,left=0,paused=false,ac=null;
 
 // Mostriciattoli
@@ -490,24 +546,41 @@ const fmt=(v,u)=>u==='anno'?String(v):String(v).replace(/\B(?=(\d{3})+$)/g,'.');
 const mul=()=>S.r===S.rounds-1?2:1;
 const pts=(i,p)=>{p*=mul();S.p[i].s+=p;S.gain[i]=(S.gain[i]||0)+p;return p};
 
-function pick(key,len){let u=used[key]||[];if(u.length>=len)u=[];const free=[];for(let i=0;i<len;i++)if(u.indexOf(i)<0)free.push(i);
-used[key]=u;return free[Math.floor(Math.random()*free.length)]}
-function mark(key,k){(used[key]=used[key]||[]).push(k);put('sq-used',used)}
+// Domande già uscite: si ricordano per testo, dalla più vecchia alla più recente, anche fra una partita e l'altra
+const FOTOOK=typeof FOTO!=='undefined',ALT={'Patente':['sign'],'Geografia':['Geografia/valle','Geografia/mondo','flag','shape'],'Cinema e musica':['mel','mel','Cinema e musica/foto']};
+const lista=k=>k==='est'?EST:k==='flag'?BANDIERE:k==='shape'?SAGOME:k==='mel'?MELODIE:k==='sign'?SEGNALI:k.indexOf('/')>0?FOTO[k]:QUIZ[k];
+const hash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+const esatta=(k,x)=>k==='mel'?x[3][0]:k==='flag'||k==='shape'?x[1][0]:k.indexOf('/')>0||k==='sign'?x[2][0]:x[1];
+const IDS={},idd=(k,i)=>{const m=IDS[k]=IDS[k]||[];if(m[i])return m[i];const x=lista(k)[i];return m[i]=hash(k+'|'+(k==='shape'||k==='mel'?'':x[0]+'|')+(k.indexOf('/')>0||k==='sign'?x[1]+'|':'')+esatta(k,x))};
+const chiavi=cat=>cat==='est'?['est']:[cat].concat(FOTOOK?(ALT[cat]||(FOTO[cat+'/foto']?[cat+'/foto']:[])):[]).filter((k,i,a)=>a.indexOf(k)===i&&(k!=='mel'||cfg.snd));
+if(!visti){visti=[];const u=get('sq-used',{});Object.keys(u).forEach(c=>{const k=c.replace(/^m:/,'');try{u[c].forEach(i=>{if(lista(k)[i])visti.push(idd(k,i))})}catch(e){}});put('sq-visti',visti)}
+// Domande già pronte per questo turno o per il prossimo, ma non ancora lette
+const pronte=()=>[S.qs,S.nx&&S.nx.qs].reduce((a,q)=>a.concat(q?Object.keys(q).map(c=>q[c].use):[]),[]);
+const nuove=ks=>{const no={},o=[];visti.concat(pronte()).forEach(x=>no[x]=1);ks.forEach(k=>lista(k).forEach((x,i)=>{const id=idd(k,i);if(!no[id])o.push({k:k,i:i,id:id})}));return o};
+const caso=a=>a[Math.floor(Math.random()*a.length)];
+// Prima quelle mai uscite; se la categoria è finita, tornano le più vecchie. Nella stessa partita evita anche due risposte uguali
+function pick(ks){let L=nuove(ks);if(!L.length){const no=pronte();ks.forEach(k=>lista(k).forEach((x,i)=>{const id=idd(k,i);if(no.indexOf(id)<0)L.push({k:k,i:i,id:id,p:visti.lastIndexOf(id)})}));L.sort((a,b)=>a.p-b.p);L=L.slice(0,Math.max(1,Math.ceil(L.length/4)))}
+const a=S.dette||[],M=L.filter(x=>x.k==='est'||a.indexOf(esatta(x.k,lista(x.k)[x.i]))<0);return caso(M.length?M:L)}
+function mark(id){const i=visti.indexOf(id);if(i>=0)visti.splice(i,1);visti.push(id);put('sq-visti',visti)}
+const restano=()=>{const c=conta();return c[0]?'Domande mai uscite: '+c[0]+' su '+c[1]+'.':'Le avete viste tutte e '+c[1]+': ora tornano le più vecchie.'};
+const conta=()=>{const ks=CATS.concat('est').reduce((a,c)=>a.concat(chiavi(c)),[]);return [nuove(ks).length,ks.reduce((n,k)=>n+lista(k).length,0)]};
 
 function start(){const p=[];for(let i=0;i<cfg.n;i++)p.push({n:nm(i),s:0,j:1});
 S={ph:'turn',team:cfg.team,time:cfg.time,rounds:cfg.rounds,r:0,t:0,p:p,gain:{}};turn();go('turn')}
 function go(ph){S.ph=ph;typed='';render()}
-const ALT={'Patente':['sign'],'Geografia':['Geografia/valle','Geografia/mondo','flag','shape'],'Cinema e musica':['mel','mel','Cinema e musica/foto']};
-function media(cat){let K=ALT[cat]||[cat+'/foto'];if(!cfg.snd)K=K.filter(k=>k!=='mel');const k=K[Math.floor(Math.random()*K.length)];
-const L=k==='flag'?BANDIERE:k==='shape'?SAGOME:k==='mel'?MELODIE:k==='sign'?SEGNALI:FOTO[k],i=pick('m:'+k,L.length),x=L[i],q=k==='flag'?['Di quale Paese è questa bandiera?',x[1],x[0]]:k==='shape'?['Quale Paese ha questa forma?',x[1],i]:k==='mel'?['Quale brano è questo?',x[3],i]:k==='sign'?[x[1],x[2],i]:[x[1],x[2],x[0]];
-return {t:q[0],ok:q[1][0],a:mix(q[1]),use:['m:'+k,i],m:{k:k.indexOf('/')>0?'foto':k,v:q[2],h:x[3],f:x[4]}}}
-function make(cat,plain){if(!plain&&typeof FOTO!=='undefined'&&(ALT[cat]||FOTO[cat+'/foto'])&&Math.random()<.6)return media(cat);
-const k=pick(cat,QUIZ[cat].length),q=QUIZ[cat][k];return {t:q[0],ok:q[1],a:mix(q.slice(1)),use:[cat,k]}}
+function make(cat,plain){const ks=chiavi(cat),W=ALT[cat]||ks.slice(1);let K=[cat];
+if(!plain&&ks.length>1){const vive=W.filter(k=>ks.indexOf(k)>0&&nuove([k]).length),testo=nuove([cat]).length;
+if(vive.length&&(!testo||Math.random()<.6))K=[caso(vive)];else if(!testo)K=ks}
+const z=pick(K),k=z.k,i=z.i,x=lista(k)[i];
+if(k===cat)return {t:x[0],ok:x[1],a:mix(x.slice(1)),use:z.id};
+const q=k==='flag'?['Di quale Paese è questa bandiera?',x[1],x[0]]:k==='shape'?['Quale Paese ha questa forma?',x[1],i]:k==='mel'?['Quale brano è questo?',x[3],i]:k==='sign'?[x[1],x[2],i]:[x[1],x[2],x[0]];
+return {t:q[0],ok:q[1][0],a:mix(q[1]),use:z.id,m:{k:k.indexOf('/')>0?'foto':k,v:q[2],h:x[3],f:x[4]}}}
 // Il turno dopo si prepara in anticipo, così le foto sono già scaricate
-function prep(){if(!S.bag||!S.bag.length)S.bag=mix(CATS);const n={cat:S.bag.pop(),qs:{}};n.alt=mix(CATS.filter(c=>c!==n.cat))[0];[n.cat,n.alt].forEach(c=>{n.qs[c]=make(c)});warm(n.qs);return n}
+const fresche=()=>{const L=CATS.filter(c=>nuove(chiavi(c)).length);return L.length>1?L:CATS};
+function prep(){const F=fresche();S.bag=(S.bag||[]).filter(c=>F.indexOf(c)>=0);if(!S.bag.length)S.bag=mix(F);const n={cat:S.bag.pop(),qs:{}};n.alt=mix(F.filter(c=>c!==n.cat))[0];[n.cat,n.alt].forEach(c=>{n.qs[c]=make(c)});warm(n.qs);return n}
 function warm(qs){const L=Object.keys(qs||{}).map(c=>qs[c].m).filter(m=>m&&m.k==='foto');L.forEach(m=>load(m,()=>{},()=>{}))}
 function turn(){const n=S.nx||prep();S.cat=n.cat;S.alt=n.alt;S.qs=n.qs;S.nx=null;S.w=0}
-function ask(cat,plain){const q=!plain&&S.qs&&S.qs[cat]||make(cat,plain);S.qs=null;S.gain={};mark(q.use[0],q.use[1]);
+function ask(cat,plain){const q=!plain&&S.qs&&S.qs[cat]||make(cat,plain);S.qs=null;S.gain={};mark(q.use);(S.dette=S.dette||[]).push(q.ok);
 S.q={cat:cat,t:q.t,ok:q.ok,a:q.a,bad:[],by:S.t,steal:0,m:q.m};if(!S.nx)S.nx=prep();go('q')}
 function answer(a){const q=S.q,good=a===q.ok;stop();
 if(good){let p=q.steal?50:100+(S.time?Math.round(left/S.time*5)*10:0);q.won=q.by;q.pts=pts(q.by,p);snd('ok');return go('qres')}
@@ -516,7 +589,7 @@ if(!q.steal){q.steal=1;q.first=q.by;q.by=(q.by+1)%S.p.length;return go('steal')}
 q.won=-1;go('qres')}
 function next(){S.gain={};S.t++;
 if(S.t<S.p.length){turn();return go('turn')};newEst()}
-function newEst(){const k=pick('est',EST.length),n=S.p.length;mark('est',k);S.t=0;S.gain={};S.e={k:k,o:S.p.map((x,i)=>(i+S.r)%n),g:[]};snd('est');go('est0')}
+function newEst(){const z=pick(['est']),k=z.i,n=S.p.length;mark(z.id);S.t=0;S.gain={};S.e={k:k,o:S.p.map((x,i)=>(i+S.r)%n),g:[]};snd('est');go('est0')}
 function guess(){const e=S.e;if(!typed)return note('Scrivi prima un numero');const v=+typed;
 if(e.g.some(g=>g.v===v))return note('Numero già detto: scegline un altro');
 e.g.push({i:e.o[e.g.length],v:v});if(e.g.length<S.p.length)return go('est');
@@ -568,7 +641,7 @@ home:()=>'<h1>Serata quiz</h1><p class="sub">Gira la ruota, rispondi e ruba i pu
 seg('team','Come giocate',[[0,'Tutti contro tutti'],[1,'A squadre']])+
 seg('n',cfg.team?'Squadre':'Giocatori',Array.from({length:maxN()-1},(x,i)=>[i+2,i+2]))+
 seg('rounds','Giri',[[3,'3'],[5,'5'],[8,'8']])+seg('time','Tempo per rispondere',[[20,'20 s'],[30,'30 s'],[0,'Senza']])+
-'</div><div class="row">'+btn('start','Si gioca!','go')+(saved?btn('resume','Riprendi la partita'):'')+'</div><p class="sub">I nomi si cambiano qui sotto, sui podi. <a href="crediti.html" style="color:inherit">Crediti delle foto</a></p>',
+'</div><div class="row">'+btn('start','Si gioca!','go')+(saved?btn('resume','Riprendi la partita'):'')+'</div><p class="sub">I nomi si cambiano qui sotto, sui podi. <a href="crediti.html" style="color:inherit">Crediti delle foto</a></p><p class="sub" style="font-size:1rem;opacity:.85">'+restano()+'</p>',
 turn:()=>'<div class="duo"><div class="whl"><b></b>'+wheel()+'</div><div id="side">'+side()+'</div></div>',
 q:()=>lay(S.q.m,'<p class="sub">'+esc(S.q.cat)+(S.q.steal?', '+esc(S.p[S.q.by].n)+' prova a rubare':'')+'</p><h2>'+esc(S.q.t)+'</h2>','<div class="ans">'+S.q.a.map(a=>S.q.bad.indexOf(a)>=0?'<button disabled class="no">'+esc(a)+'</button>':btn('ans',a,'',a)).join('')+'</div>'),
 steal:()=>'<p class="sub">'+(S.q.late?'Tempo scaduto!':'Risposta sbagliata!')+'</p><h1>'+esc(S.p[S.q.by].n)+' può rubare</h1><p class="sub">'+50*mul()+' punti se indovina. Passate il telecomando.</p><div class="row">'+btn('steal','Ci provo','go')+'</div>',
