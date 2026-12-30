@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Serata quiz</title>
+<meta name="claude:search" content="Party game a quiz in italiano per la TV, da giocare a turno con il telecomando o la tastiera. Da 2 a 6 giocatori o da 2 a 4 squadre rispondono a domande di cultura generale, rubano punti e fanno stime numeriche. Palco color ciliegia con mostriciattoli colorati sui podi. Gioco a domande, trivia, quiz show per famiglie.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
+<style>
+:root{--bg:#7a1030;--deep:#560a21;--card:#fff0e4;--ink:#3b0717;--sun:#ffd23f;--sea:#2ec4c6;--on:#fff0e4}
+*{box-sizing:border-box;min-width:0}
+html{font-size:15px;font-size:clamp(15px,min(1.5vw,2.2vh),44px);height:100%}
+body{margin:0;height:100%;color-scheme:dark;background:var(--bg);color:var(--on);font:700 1rem/1.4 Nunito,Arial,sans-serif;overflow-x:hidden}
+h1,h2,.big{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:.8rem;min-height:44px;padding:.55rem 1.1rem;background:var(--card);color:var(--ink);transition:transform .12s}
+button:focus,input:focus{outline:.28rem solid var(--sun);outline-offset:.18rem}
+button:focus{transform:scale(1.03)}
+button:disabled{cursor:default}
+.go{background:var(--sun);color:var(--ink);font-family:"Lilita One",Impact,sans-serif;font-size:1.5rem;padding:.6rem 2rem}
+.go:focus{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;background:repeating-linear-gradient(90deg,#7a1030 0,#8b1639 3.2rem,#6b0d29 6.4rem)}
+#top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.8rem 4vw .3rem}
+#top button{background:var(--deep);color:var(--on);font-size:.9rem;margin-left:.5rem}
+#info{font-size:1rem}
+#bar{height:.7rem;margin:.3rem 4vw 0;border-radius:1rem;background:var(--deep);overflow:hidden;visibility:hidden}
+#bar i{display:block;height:100%;background:var(--sun);transform-origin:left}
+#main{padding:1rem 4vw;display:grid;align-content:center;justify-items:center;text-align:center;width:100%;max-width:84rem;margin:0 auto}
+</style>
+<div id="app">
+<div><header id="top"><span id="info"></span><nav><button id="bfull">Schermo intero</button><button id="bsnd">Suoni: sì</button><button id="bmenu">Menu</button></nav></header><div id="bar"><i></i></div></div>
+<style>
+h1{font-size:3.4rem;color:var(--sun)}h2{font-size:2.1rem}
+.sub{font-size:1.15rem;margin-top:.5rem}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 2.4rem;width:100%;max-width:58rem;margin:1.1rem 0}
+.opt{text-align:left}.opt b{display:block;margin-bottom:.3rem}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.4rem}
+.seg button{background:var(--deep);color:var(--on);padding:.5rem .3rem}
+.seg button.on{background:var(--sea);color:#062b2c}
+.row{display:flex;flex-wrap:wrap;justify-content:center;margin-top:1.1rem}.row button{margin:.3rem .5rem}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;width:100%;max-width:62rem;margin-top:1.4rem}
+.cats button{font:400 1.6rem/1.15 "Lilita One",Impact,sans-serif;padding:1.7rem .6rem}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;width:100%;margin-top:1.4rem}
+.ans button{font-size:1.4rem;font-weight:900;line-height:1.2;padding:1rem;min-height:4.4rem}
+.ans .no{background:var(--deep);color:#e3a9b6;text-decoration:line-through}
+.ans .yes{background:var(--sea);color:#062b2c}
+.est{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2.4rem;align-items:center;width:100%;text-align:left}
+.num{font-size:2.8rem;background:var(--card);color:var(--ink);border-radius:.8rem;padding:.3rem 1rem;text-align:center;min-height:3.8rem}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.6rem}
+.pad button{font-size:1.35rem;font-weight:900;padding:.35rem .2rem}.pad .ok{background:var(--sun)}
+.list{list-style:none;margin:1rem 0 0;padding:0;width:100%;max-width:46rem}
+.list li{display:flex;justify-content:space-between;background:var(--deep);border-radius:.6rem;padding:.4rem 1rem;margin-top:.4rem;font-size:1.15rem;text-align:left}
+.list .win{background:var(--sun);color:var(--ink)}
+@media(min-width:641px){.list.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:0 .8rem;max-width:58rem}}
+.msg{color:var(--sun);min-height:1.5em;margin-top:.4rem}
+.hero svg{width:9rem;display:block;margin:0 auto}
+</style>
+<main id="main"></main>
+<style>
+#stage{position:relative;padding:.6rem 3vw 1rem;background:linear-gradient(#0000 0,#0000 58%,#d98a52 58%,#a85a30 100%)}
+#who{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,11rem);justify-content:center;align-items:end;gap:1rem}
+.pl{text-align:center}
+.pl svg{display:block;width:5.4rem;max-width:88%;margin:0 auto -.25rem;position:relative}
+.pl.on svg{animation:hop .7s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-.7rem)}}
+.pod{background:var(--card);color:var(--ink);border-radius:.6rem .6rem .2rem .2rem;padding:.35rem .4rem;display:flex;flex-direction:column;justify-content:center;transition:min-height .5s;box-shadow:inset -.6rem 0 0 #e9c9b6}
+.pl.on .pod{background:var(--sun);box-shadow:inset -.6rem 0 0 #e0a91c}
+.pod span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .big{font-size:1.5rem}
+.pod input{width:100%;min-height:44px;font-size:max(16px,1rem);text-align:center;border:0;border-radius:.4rem;background:#fff;color:var(--ink)}
+#pop{position:fixed;top:0;left:0;right:0;bottom:0;background:#2b0410e6;display:none;place-items:center;z-index:5;padding:1rem}
+#pop.show{display:grid}#pop div{display:grid;gap:.9rem;width:100%;max-width:26rem;text-align:center}
+.cf{position:fixed;top:-2rem;width:.8rem;height:1.3rem;animation:fall 4s linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
+@media(max-width:640px){
+h1{font-size:2.7rem}h2{font-size:1.6rem}.opts,.cats,.est{grid-template-columns:minmax(0,1fr)}.cats button{padding:.9rem}.est{gap:1rem}
+.ans button{font-size:1.1rem;padding:.7rem}#who{gap:.4rem}.pod .big{font-size:1.15rem}.pod span{font-size:.87rem}
+#who.edit{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}#top button{padding:.4rem .6rem;margin:0 0 0 .3rem}}
+</style>
+<footer id="stage"><div id="who"></div></footer>
+</div>
+<div id="pop" role="dialog" aria-label="Menu"><div><h2>Pausa</h2><button class="go" id="presume">Riprendi</button><button id="pskip">Cambia domanda</button><button id="pquit">Termina e torna all'inizio</button></div></div>
+
+<script>
+// Domande: la prima risposta è quella giusta. Aggiungere le nuove sempre in fondo alla categoria.
+const QUIZ={
+'Storia':[
+['In che anno è caduto il Muro di Berlino?','1989','1987','1991','1985'],
+['Chi fu il primo imperatore romano?','Augusto','Giulio Cesare','Nerone','Traiano'],
+['In che anno gli italiani scelsero la Repubblica con il referendum?','1946','1943','1945','1948'],
+['Quale città fu sepolta dal Vesuvio nel 79 d.C. insieme a Ercolano?','Pompei','Paestum','Ostia','Cuma'],
+['Chi guidò la spedizione dei Mille?','Giuseppe Garibaldi','Giuseppe Mazzini','Camillo Cavour','Nino Bixio'],
+['In che anno affondò il Titanic?','1912','1905','1918','1921'],
+['Quale popolo costruì Machu Picchu?','Gli Inca','I Maya','Gli Aztechi','Gli Olmechi'],
+['Chi fu la prima donna a vincere un premio Nobel?','Marie Curie','Grazia Deledda','Rita Levi-Montalcini','Madre Teresa'],
+['Chi fu il primo uomo nello spazio?','Jurij Gagarin','Neil Armstrong','Buzz Aldrin','John Glenn'],
+['Su quale isola morì Napoleone?','Sant\'Elena','Elba','Corsica','Malta'],
+['Quale fu la prima capitale del Regno d\'Italia?','Torino','Firenze','Roma','Milano'],
+['Chi dipinse la volta della Cappella Sistina?','Michelangelo','Raffaello','Leonardo','Botticelli'],
+['Da quale porto spagnolo partì Colombo nel 1492?','Palos','Siviglia','Barcellona','Cadice'],
+['Quali Paesi si affrontarono nella Guerra dei cent\'anni?','Francia e Inghilterra','Spagna e Portogallo','Austria e Prussia','Svezia e Russia'],
+['Di quale faraone fu scoperta la tomba quasi intatta nel 1922?','Tutankhamon','Ramses II','Cheope','Akhenaton'],
+['In che anno sono arrivate monete e banconote in euro?','2002','1999','2000','2004']],
+'Geografia':[
+['Qual è la capitale dell\'Australia?','Canberra','Sydney','Melbourne','Perth'],
+['Qual è il lago più grande d\'Italia?','Garda','Maggiore','Como','Trasimeno'],
+['Qual è lo Stato più piccolo del mondo?','Città del Vaticano','Monaco','San Marino','Liechtenstein'],
+['Quale fiume attraversa Parigi?','Senna','Loira','Rodano','Garonna'],
+['In quale regione si trova Matera?','Basilicata','Puglia','Calabria','Campania'],
+['Qual è la capitale del Canada?','Ottawa','Toronto','Montréal','Vancouver'],
+['Quale fiume attraversa Verona?','Adige','Po','Mincio','Brenta'],
+['In quale Paese si trova il deserto di Atacama?','Cile','Messico','Namibia','Australia'],
+['Quante sono le regioni italiane?','20','18','19','21'],
+['Qual è la montagna più alta dell\'Africa?','Kilimangiaro','Monte Kenya','Toubkal','Monte Stanley'],
+['Qual è la capitale della Turchia?','Ankara','Istanbul','Smirne','Antalya'],
+['Quale stretto separa la Spagna dal Marocco?','Gibilterra','Bosforo','Dardanelli','Hormuz'],
+['Quale Paese ha una bandiera che non è rettangolare?','Nepal','Bhutan','Sri Lanka','Cambogia'],
+['Quale di questi vulcani è il più alto?','Etna','Vesuvio','Stromboli','Vulcano'],
+['In quale oceano si trova il Madagascar?','Indiano','Atlantico','Pacifico','Artico'],
+['Reykjavik è la capitale di quale Paese?','Islanda','Norvegia','Finlandia','Danimarca']],
+'Scienza e natura':[
+['Qual è il pianeta più grande del Sistema solare?','Giove','Saturno','Nettuno','Urano'],
+['Qual è il simbolo chimico dell\'oro?','Au','Ag','Or','Go'],
+['Quante zampe ha un ragno?','8','6','10','12'],
+['Qual è il gas più abbondante nell\'aria?','Azoto','Ossigeno','Anidride carbonica','Argon'],
+['Qual è l\'osso più lungo del corpo umano?','Femore','Tibia','Omero','Perone'],
+['Qual è l\'unico mammifero che vola davvero, senza planare?','Pipistrello','Scoiattolo volante','Petauro','Colugo'],
+['Quanti cuori ha un polpo?','3','1','2','5'],
+['Quanti denti ha un adulto, contando quelli del giudizio?','32','28','30','36'],
+['Qual è l\'animale terrestre più veloce?','Ghepardo','Leone','Antilope','Levriero'],
+['Quale strumento registra i terremoti?','Sismografo','Barometro','Igrometro','Anemometro'],
+['Quale organo produce l\'insulina?','Pancreas','Fegato','Milza','Reni'],
+['Chi formulò la teoria della relatività generale?','Albert Einstein','Isaac Newton','Galileo Galilei','Enrico Fermi'],
+['A quale temperatura Celsius e Fahrenheit segnano lo stesso numero?','-40','0','-10','-100'],
+['Quale metallo è liquido a temperatura ambiente?','Mercurio','Piombo','Stagno','Zinco'],
+['Con quale processo le piante usano la luce per nutrirsi?','Fotosintesi','Fermentazione','Osmosi','Traspirazione'],
+['Qual è l\'uccello più grande del mondo?','Struzzo','Emù','Condor delle Ande','Albatro']],
+'Cinema e musica':[
+['Chi ha diretto "La vita è bella"?','Roberto Benigni','Giuseppe Tornatore','Gabriele Salvatores','Nanni Moretti'],
+['Chi ha diretto "Titanic" del 1997?','James Cameron','Steven Spielberg','Ridley Scott','George Lucas'],
+['Chi ha composto "Le quattro stagioni"?','Antonio Vivaldi','Giuseppe Verdi','Gioachino Rossini','Niccolò Paganini'],
+['Da quale città venivano i Beatles?','Liverpool','Londra','Manchester','Birmingham'],
+['Quante corde ha un violino?','4','3','5','6'],
+['A quale casa di Hogwarts appartiene Harry Potter?','Grifondoro','Serpeverde','Corvonero','Tassorosso'],
+['Chi compose le musiche dei western di Sergio Leone?','Ennio Morricone','Nino Rota','Nicola Piovani','Luis Bacalov'],
+['Chi era il cantante dei Queen?','Freddie Mercury','David Bowie','Mick Jagger','Elton John'],
+['Chi ha composto il "Nabucco"?','Giuseppe Verdi','Giacomo Puccini','Gioachino Rossini','Vincenzo Bellini'],
+['Di che colore è la pillola che Neo sceglie in "Matrix"?','Rossa','Blu','Verde','Gialla'],
+['Chi interpreta Jack Sparrow?','Johnny Depp','Orlando Bloom','Brad Pitt','Tom Cruise'],
+['Chi vinse Sanremo 1958 con "Nel blu dipinto di blu"?','Domenico Modugno','Adriano Celentano','Gianni Morandi','Claudio Villa'],
+['Per quale strumento è famoso Paganini?','Violino','Pianoforte','Flauto','Arpa'],
+['In "Star Wars", chi è il padre di Luke Skywalker?','Darth Vader','Obi-Wan Kenobi','Yoda','Han Solo'],
+['Chi ha vinto Sanremo 2021 con "Zitti e buoni"?','Måneskin','Negramaro','Subsonica','Modà'],
+['Chi interpreta Indiana Jones al cinema?','Harrison Ford','Sean Connery','Mel Gibson','Kevin Costner']],
+'Sport':[
+['Quanti giocatori per squadra sono in campo nella pallavolo?','6','5','7','8'],
+['Quanti Mondiali di calcio ha vinto l\'Italia maschile?','4','2','3','5'],
+['In che anno l\'Italia ha vinto il Mondiale in Germania?','2006','1998','2002','2010'],
+['Di che colore è la maglia del primo in classifica al Giro d\'Italia?','Rosa','Gialla','Rossa','Azzurra'],
+['Quale città ospitò le Olimpiadi estive del 1960?','Roma','Tokyo','Atene','Parigi'],
+['Su quale superficie si gioca a Wimbledon?','Erba','Terra rossa','Cemento','Sintetico'],
+['Quante buche ha un campo da golf regolamentare?','18','9','12','21'],
+['Di quale Paese è Usain Bolt?','Giamaica','Stati Uniti','Bahamas','Cuba'],
+['In quali specialità dello sci vinceva Alberto Tomba?','Slalom e gigante','Discesa e superG','Salto e combinata','Fondo e staffetta'],
+['Quanti minuti dura una partita di rugby a 15?','80','60','70','90'],
+['Quale numero aveva sulla moto Valentino Rossi?','46','27','58','93'],
+['Chi vinse i 100 metri alle Olimpiadi di Tokyo?','Marcell Jacobs','Filippo Tortu','Usain Bolt','Fred Kerley'],
+['Quale nazionale di rugby è chiamata All Blacks?','Nuova Zelanda','Australia','Sudafrica','Inghilterra'],
+['Come si dice "zero" nel punteggio del tennis in inglese?','Love','Nil','Duck','Null'],
+['Quanti chilometri è lunga una maratona?','42,195','38,750','40,000','45,500'],
+['Quale arte marziale significa "via della cedevolezza"?','Judo','Karate','Taekwondo','Kendo']],
+'Cibo e cucina':[
+['Con quale legume si prepara l\'hummus?','Ceci','Lenticchie','Fave','Piselli'],
+['Quale formaggio vuole la carbonara tradizionale romana?','Pecorino','Mozzarella','Gorgonzola','Fontina'],
+['Quale spezia dà il giallo al risotto alla milanese?','Zafferano','Curcuma','Curry','Paprika'],
+['Di quale regione sono tipici i pizzoccheri?','Lombardia','Veneto','Piemonte','Liguria'],
+['Qual è l\'ingrediente principale del guacamole?','Avocado','Cetriolo','Mango','Papaya'],
+['Da quale Paese viene la paella?','Spagna','Portogallo','Messico','Grecia'],
+['Con quale cereale si fa la polenta gialla?','Mais','Riso','Segale','Avena'],
+['Che frutta secca c\'è nel pesto alla genovese?','Pinoli','Noci','Mandorle','Pistacchi'],
+['Quale dolce si fa con mascarpone, savoiardi e caffè?','Tiramisù','Zuppa inglese','Panna cotta','Cassata'],
+['Quale alga avvolge il sushi maki?','Nori','Kombu','Wakame','Spirulina'],
+['Da quale pianta si ricava la tequila?','Agave','Canna da zucchero','Mais','Orzo'],
+['Di quale regione è il formaggio Castelmagno?','Piemonte','Lombardia','Toscana','Umbria'],
+['Da quale parte della pianta si ottiene la liquirizia?','Radice','Foglia','Seme','Fiore'],
+['Di quale regione sono tipiche le orecchiette?','Puglia','Marche','Toscana','Lazio'],
+['Con quale frutto si fa il sidro?','Mela','Uva','Pesca','Ciliegia'],
+['Qual è la verdura della parmigiana classica?','Melanzana','Zucchina','Peperone','Carciofo']]};
+// Stime: domanda, risposta, unità ('anno' = senza punto delle migliaia)
+const EST=[
+['Quanto è alto l\'Everest?',8849,'metri'],['Quanto è alta la Torre Eiffel, antenne comprese?',330,'metri'],
+['Quante ossa ha lo scheletro di un adulto?',206,'ossa'],['In che anno cadde l\'Impero romano d\'Occidente?',476,'anno'],
+['In che anno è stato presentato il primo iPhone?',2007,'anno'],['Quanto è lungo il Po?',652,'chilometri'],
+['Quanto dista in media la Luna dalla Terra?',384400,'chilometri'],['Quanti tasti ha un pianoforte?',88,'tasti'],
+['Quanti canti ha la Divina Commedia?',100,'canti'],['Quanti sono i Paesi membri dell\'ONU?',193,'Paesi'],
+['In quanti giorni terrestri Venere gira intorno al Sole?',225,'giorni'],['Quanti chilometri fa la luce in un secondo?',299792,'chilometri'],
+['Quanto misura la circonferenza della Terra all\'equatore?',40075,'chilometri'],['In che anno morì Leonardo da Vinci?',1519,'anno'],
+['Quanto è profondo il Lago di Garda nel punto massimo?',346,'metri'],['Quanto era lungo il Titanic?',269,'metri'],
+['Quante tessere ha un domino classico?',28,'tessere'],['Quanti minuti ci sono in una settimana?',10080,'minuti'],
+['In che anno si tennero le prime Olimpiadi moderne?',1896,'anno'],['In che anno è nata la Fiat?',1899,'anno'],
+['In che anno si tenne il primo Festival di Sanremo?',1951,'anno'],['Quanto è alto il Burj Khalifa di Dubai?',828,'metri'],
+['Quanti gradi ci sono, più o meno, sulla superficie del Sole?',5500,'gradi'],['In che anno è nata la Coca-Cola?',1886,'anno'],
+['Quanto è alta la cima più alta del Monte Rosa?',4634,'metri'],['In che anno volò il primo aereo dei fratelli Wright?',1903,'anno'],
+['In che anno è stata fondata la LEGO?',1932,'anno'],['Quanto è lungo il Canale di Suez?',193,'chilometri'],
+['In che anno uscì "Biancaneve e i sette nani" della Disney?',1937,'anno'],['Quanto è alta la Statua della Libertà, basamento compreso?',93,'metri'],
+['Quanti elementi ha la tavola periodica?',118,'elementi'],['Quante vertebre ha il collo di una giraffa?',7,'vertebre'],
+['In che anno è stata fondata Google?',1998,'anno'],['In che anno fu completata l\'Autostrada del Sole?',1964,'anno']];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),main=$('main'),who=$('who'),pop=$('pop'),bar=$('bar'),fill=bar.firstElementChild;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+const CATS=Object.keys(QUIZ);
+let cfg=get('sq-cfg',{team:0,n:3,rounds:5,time:30,names:[],teams:[],snd:1}),used=get('sq-used',{}),saved=get('sq-game',null);
+let S={ph:'home'},typed='',lock=0,tick=0,left=0,paused=false,ac=null;
+
+// Mostriciattoli
+const COL=['#ffc933','#35c9c4','#ff7a59','#ff9ac1','#5a9bff','#a5d64a'],DK=['#db9a12','#1b9c9a','#d9502f','#dd6a98','#3570d4','#79a828'];
+const BODY=['M50 14C82 14 92 42 90 68C88 92 72 98 50 98S12 92 10 68C8 42 18 14 50 14Z',
+'M22 22H78Q90 22 90 36V84Q90 98 76 98H24Q10 98 10 84V36Q10 22 22 22Z',
+'M50 10Q58 10 64 24L92 82Q96 98 80 98H20Q4 98 8 82L36 24Q42 10 50 10Z',
+'M50 4C74 4 78 22 78 42V80Q78 98 60 98H40Q22 98 22 80V42C22 22 26 4 50 4Z',
+'M30 34C28 14 60 8 68 28C88 24 98 46 86 58C100 74 86 98 66 98H32C10 98 2 74 16 60C4 46 14 32 30 34Z',
+'M50 6C56 28 92 44 90 70C88 92 70 98 50 98S12 92 10 70C8 44 44 28 50 6Z'];
+const TOP=['<path d="M24 26Q14 12 20 2Q30 8 36 20ZM76 26Q86 12 80 2Q70 8 64 20Z" fill="#fff0e4"/>',
+'<path d="M50 24V8" stroke="#3b0717" stroke-width="4"/><circle cx="50" cy="7" r="6" fill="#ff7a59"/>','',
+'<path d="M22 50Q4 44 6 30M78 50Q96 44 94 30" stroke="#dd6a98" stroke-width="8" stroke-linecap="round" fill="none"/>','',''];
+let uid=0;
+function pet(i,m){const y=i===2?56:i===3?38:52,c='c'+(++uid);
+const eyes=i===1?'<circle cx="50" cy="'+y+'" r="17" fill="#fff"/><circle cx="52" cy="'+(y+2)+'" r="8" fill="#3b0717"/><circle cx="55" cy="'+(y-2)+'" r="3" fill="#fff"/>':
+[37,63].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="11" fill="#fff"/><circle cx="'+(x+1)+'" cy="'+(y+2)+'" r="5.5" fill="#3b0717"/><circle cx="'+(x+3)+'" cy="'+y+'" r="2" fill="#fff"/>').join('');
+const q=y+22,mo=m==='sad'?'<path d="M38 '+(q+6)+'Q50 '+(q-4)+' 62 '+(q+6)+'" stroke="#3b0717" stroke-width="4" fill="none" stroke-linecap="round"/>':
+m==='joy'?'<path d="M34 '+(q-2)+'H66Q64 '+(q+16)+' 50 '+(q+16)+'T34 '+(q-2)+'Z" fill="#3b0717"/><path d="M42 '+(q+11)+'Q50 '+(q+5)+' 58 '+(q+11)+'Q50 '+(q+17)+' 42 '+(q+11)+'Z" fill="#ff7a59"/>':
+'<path d="M38 '+q+'Q50 '+(q+10)+' 62 '+q+'" stroke="#3b0717" stroke-width="4" fill="none" stroke-linecap="round"/>';
+return '<svg viewBox="0 0 100 108" aria-hidden="true"><clipPath id="'+c+'"><path d="'+BODY[i]+'"/></clipPath><ellipse cx="34" cy="100" rx="13" ry="7" fill="'+DK[i]+'"/><ellipse cx="66" cy="100" rx="13" ry="7" fill="'+DK[i]+'"/>'+TOP[i]+'<path d="'+BODY[i]+'" fill="'+DK[i]+'"/><g clip-path="url(#'+c+')"><ellipse cx="40" cy="44" rx="46" ry="54" fill="'+COL[i]+'"/></g>'+eyes+mo+'</svg>'}
+
+function snd(k){if(!cfg.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+const f={ok:[523,659,784,1047],no:[220,165],tick:[880],win:[523,523,659,784,659,784,1047],est:[392,523]}[k];
+f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.24)})}catch(e){}}
+
+const maxN=()=>cfg.team?4:6,nm=i=>{const a=cfg.team?cfg.teams:cfg.names;return (a[i]||'').trim()||(cfg.team?'Squadra ':'Giocatore ')+(i+1)};
+const fmt=(v,u)=>u==='anno'?String(v):String(v).replace(/\B(?=(\d{3})+$)/g,'.');
+const mul=()=>S.r===S.rounds-1?2:1;
+const pts=(i,p)=>{p*=mul();S.p[i].s+=p;S.gain[i]=(S.gain[i]||0)+p;return p};
+
+function pick(key,len){let u=used[key]||[];if(u.length>=len)u=[];const free=[];for(let i=0;i<len;i++)if(u.indexOf(i)<0)free.push(i);
+const k=free[Math.floor(Math.random()*free.length)];u.push(k);used[key]=u;put('sq-used',used);return k}
+
+function start(){const p=[];for(let i=0;i<cfg.n;i++)p.push({n:nm(i),s:0});
+S={ph:'turn',team:cfg.team,time:cfg.time,rounds:cfg.rounds,r:0,t:0,p:p,gain:{},cats:mix(CATS).slice(0,3)};go('turn')}
+function go(ph){S.ph=ph;typed='';render()}
+function ask(cat){const k=pick(cat,QUIZ[cat].length),q=QUIZ[cat][k];
+S.gain={};S.q={cat:cat,t:q[0],ok:q[1],a:mix(q.slice(1)),bad:[],by:S.t,steal:0};go('q')}
+function answer(a){const q=S.q,good=a===q.ok;stop();
+if(good){let p=q.steal?50:100+(S.time?Math.round(left/S.time*5)*10:0);q.won=q.by;q.pts=pts(q.by,p);snd('ok');return go('qres')}
+if(a)q.bad.push(a);snd('no');q.late=!a;
+if(!q.steal){q.steal=1;q.first=q.by;q.by=(q.by+1)%S.p.length;return go('steal')}
+q.won=-1;go('qres')}
+function next(){S.gain={};S.t++;S.cats=mix(CATS).slice(0,3);
+if(S.t<S.p.length)return go('turn');newEst()}
+function newEst(){const k=pick('est',EST.length),n=S.p.length;S.t=0;S.gain={};S.e={k:k,o:S.p.map((x,i)=>(i+S.r)%n),g:[]};snd('est');go('est0')}
+function guess(){const e=S.e;if(!typed)return note('Scrivi prima un numero');const v=+typed;
+if(e.g.some(g=>g.v===v))return note('Numero già detto: scegline un altro');
+e.g.push({i:e.o[e.g.length],v:v});if(e.g.length<S.p.length)return go('est');
+const R=EST[e.k][1];e.g.forEach(g=>g.d=Math.abs(g.v-R));e.g.sort((a,b)=>a.d-b.d);
+const d1=e.g[0].d,rest=e.g.filter(g=>g.d>d1),d2=rest.length?rest[0].d:-1;
+e.g.forEach(g=>{g.p=g.d===d1?pts(g.i,150+(d1===0?100:0)):g.d===d2&&S.p.length>2?pts(g.i,50):0});snd('ok');go('eres')}
+function nextRound(){S.gain={};S.t=0;S.r++;S.cats=mix(CATS).slice(0,3);if(S.r>=S.rounds){snd('win');go('end')}else go('turn')}
+const note=t=>{const m=$('msg');if(m)m.textContent=t};
+function key(d){if(d==='<')typed=typed.slice(0,-1);else if(typed.length<9)typed=(typed==='0'?'':typed)+d;$('num').textContent=typed?fmt(typed,EST[S.e.k][2]):'?';note('')}
+
+function stop(){clearInterval(tick);tick=0;bar.style.visibility='hidden'}
+function clock(sec){stop();if(!sec)return;left=sec;let last=Date.now(),beep=6;bar.style.visibility='visible';fill.style.transform='scaleX(1)';
+tick=setInterval(()=>{const n=Date.now();if(!paused)left-=(n-last)/1000;last=n;fill.style.transform='scaleX('+Math.max(0,left/sec)+')';
+if(left<beep-1&&left>0){beep--;snd('tick')}if(left<=0){left=0;answer(null)}},100)}
+
+const btn=(act,t,c,arg)=>'<button data-a="'+act+'"'+(arg!=null?' data-v="'+esc(arg)+'"':'')+(c?' class="'+c+'"':'')+'>'+esc(t)+'</button>';
+const seg=(k,l,o)=>'<div class="opt"><b>'+l+'</b><div class="seg">'+o.map(x=>'<button data-a="set" data-k="'+k+'" data-v="'+x[0]+'" aria-pressed="'+(cfg[k]===x[0])+'" class="'+(cfg[k]===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div></div>';
+const V={
+home:()=>'<h1>Serata quiz</h1><p class="sub">Rispondi, ruba i punti agli altri e indovina il numero più vicino.</p><div class="opts">'+
+seg('team','Come giocate',[[0,'Tutti contro tutti'],[1,'A squadre']])+
+seg('n',cfg.team?'Squadre':'Giocatori',Array.from({length:maxN()-1},(x,i)=>[i+2,i+2]))+
+seg('rounds','Giri',[[3,'3'],[5,'5'],[8,'8']])+seg('time','Tempo per rispondere',[[20,'20 s'],[30,'30 s'],[0,'Senza']])+
+'</div><div class="row">'+btn('start','Si gioca!','go')+(saved?btn('resume','Riprendi la partita'):'')+'</div><p class="sub">I nomi si cambiano qui sotto, sui podi.</p>',
+turn:()=>'<p class="sub">'+(S.team?'Passate il telecomando alla squadra':'Passa il telecomando a')+'</p><h1>'+esc(S.p[S.t].n)+'</h1><p class="sub">Scegli la categoria</p><div class="cats">'+S.cats.map(c=>btn('cat',c,'',c)).join('')+'</div>',
+q:()=>'<p class="sub">'+esc(S.q.cat)+(S.q.steal?', '+esc(S.p[S.q.by].n)+' prova a rubare':'')+'</p><h2>'+esc(S.q.t)+'</h2><div class="ans">'+S.q.a.map(a=>S.q.bad.indexOf(a)>=0?'<button disabled class="no">'+esc(a)+'</button>':btn('ans',a,'',a)).join('')+'</div>',
+steal:()=>'<p class="sub">'+(S.q.late?'Tempo scaduto!':'Risposta sbagliata!')+'</p><h1>'+esc(S.p[S.q.by].n)+' può rubare</h1><p class="sub">'+50*mul()+' punti se indovina. Passate il telecomando.</p><div class="row">'+btn('steal','Ci provo','go')+'</div>',
+qres:()=>{const q=S.q;return '<p class="sub">'+esc(q.t)+'</p><h1>'+(q.won>=0?esc(S.p[q.won].n)+' +'+q.pts:'Nessuno ha indovinato')+'</h1><div class="ans">'+q.a.map(a=>'<button disabled class="'+(a===q.ok?'yes':'no')+'">'+esc(a)+'</button>').join('')+'</div><div class="row">'+btn('next','Avanti','go')+'</div>'},
+est0:()=>'<p class="sub">Tocca a tutti</p><h1>La stima</h1><p class="sub">Ognuno dice un numero: chi si avvicina di più vince '+150*mul()+' punti.'+(S.p.length>2?' Il secondo ne prende '+50*mul()+'.':'')+' Numero esatto: altri '+100*mul()+'.</p><div class="row">'+btn('est','Fuori la domanda','go')+'</div>',
+est:()=>{const e=S.e,q=EST[e.k];return '<div class="est"><div><h2>'+esc(q[0])+'</h2><p class="sub">Risponde '+esc(S.p[e.o[e.g.length]].n)+'</p><ul class="list">'+e.g.map(g=>'<li><span>'+esc(S.p[g.i].n)+'</span><b>'+fmt(g.v,q[2])+'</b></li>').join('')+'</ul></div><div><div class="num big" id="num">?</div><p style="text-align:center">'+q[2]+'</p><div class="pad">'+[1,2,3,4,5,6,7,8,9].map(d=>btn('dig',d,'',d)).join('')+btn('dig','Canc','','<')+btn('dig',0,'',0)+btn('guess','OK','ok')+'</div><p class="msg" id="msg" role="status"></p></div></div>'},
+eres:()=>{const e=S.e,q=EST[e.k];return '<p class="sub">'+esc(q[0])+'</p><h1>'+fmt(q[1],q[2])+(q[2]==='anno'?'':' '+q[2])+'</h1><ul class="list'+(e.g.length>3?' two':'')+'">'+e.g.map(g=>'<li class="'+(g.d===e.g[0].d?'win':'')+'"><span>'+esc(S.p[g.i].n)+': '+fmt(g.v,q[2])+'</span><b>'+(g.p?'+'+g.p:'0')+'</b></li>').join('')+'</ul><div class="row">'+btn('round',S.r===S.rounds-1?'Chi ha vinto?':S.r===S.rounds-2?'Ultimo giro, punti doppi':'Prossimo giro','go')+'</div>'},
+end:()=>{const m=Math.max.apply(null,S.p.map(p=>p.s)),w=S.p.map((p,i)=>i).filter(i=>S.p[i].s===m);
+return '<div class="hero">'+pet(w[0],'joy')+'</div><h1>'+(w.length>1?'Pareggio: '+w.map(i=>esc(S.p[i].n)).join(' e '):'Vince '+esc(S.p[w[0]].n)+'!')+'</h1><p class="sub">'+m+' punti</p><div class="row">'+btn('start','Rivincita','go')+btn('home','Cambia giocatori')+'</div>'+
+Array.from({length:22},(x,i)=>'<i class="cf" style="left:'+(i*4.6)+'%;background:'+COL[i%6]+';animation-delay:-'+(i*37%40)/10+'s"></i>').join('')}};
+
+function stage(){const home=S.ph==='home',P=home?Array.from({length:cfg.n},(x,i)=>({n:nm(i),s:0})):S.p,m=Math.max.apply(null,P.map(p=>p.s).concat(1));
+const act=S.ph==='turn'?S.t:S.ph==='q'||S.ph==='steal'?S.q.by:S.ph==='est'?S.e.o[S.e.g.length]:-1;
+who.className=home?'edit':'';
+who.innerHTML=P.map((p,i)=>{const mood=S.ph==='end'?(p.s===m?'joy':'sad'):S.ph==='qres'||S.ph==='eres'?(S.gain[i]?'joy':S.ph==='qres'&&(S.q.first===i||S.q.by===i)?'sad':''):S.ph==='steal'&&S.q.first===i?'sad':'';
+return '<div class="pl'+(i===act?' on':'')+'">'+pet(i,mood)+(home?'<div class="pod"><input id="nm'+i+'" data-i="'+i+'" maxlength="12" autocomplete="off" aria-label="Nome '+(i+1)+'" placeholder="'+esc((cfg.team?'Squadra ':'Giocatore ')+(i+1))+'" value="'+esc((cfg.team?cfg.teams:cfg.names)[i]||'')+'"></div>':
+'<div class="pod" style="min-height:'+(3.6+2.4*p.s/m).toFixed(2)+'rem"><span>'+esc(p.n)+'</span><b class="big">'+p.s+'</b></div>')+'</div>'}).join('')}
+
+function render(keep){stop();lock=Date.now()+(keep?0:350);main.innerHTML=V[S.ph]();stage();
+$('info').textContent=S.ph==='home'?'':S.ph==='end'?'Fine partita':'Giro '+(S.r+1)+' di '+S.rounds+(mul()>1?', punti doppi':'');
+$('bmenu').style.display=S.ph==='home'||S.ph==='end'?'none':'';
+$('pskip').style.display=/^(q|steal|est0|est)$/.test(S.ph)?'':'none';
+if(S.ph==='q')clock(S.q.steal&&S.time?Math.min(15,S.time):S.time);
+if(S.ph!=='home')put('sq-game',saved=S.ph==='end'?null:S);
+const f=keep?main.querySelector(keep):S.ph==='est'?main.querySelector('[data-v="5"]'):main.querySelector('.go')||main.querySelector('button:not([disabled])');
+if(f)f.focus({preventScroll:true});if(!keep)window.scrollTo(0,0)}
+
+function menu(on){paused=on;pop.className=on?'show':'';if(on)$('presume').focus();else{const f=main.querySelector('.go,button:not([disabled])');if(f)f.focus()}}
+const act={start:start,resume:()=>{S=saved;render()},home:()=>go('home'),
+set:b=>{const k=b.dataset.k;cfg[k]=+b.dataset.v;cfg.n=Math.min(cfg.n,maxN());put('sq-cfg',cfg);render('[data-k="'+k+'"][data-v="'+cfg[k]+'"]')},
+cat:b=>ask(b.dataset.v),ans:b=>answer(b.dataset.v),steal:()=>go('q'),next:next,est:()=>go('est'),dig:b=>key(b.dataset.v),guess:guess,round:nextRound};
+main.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b&&Date.now()>=lock)act[b.dataset.a](b)});
+who.addEventListener('input',e=>{(cfg.team?cfg.teams:cfg.names)[+e.target.dataset.i]=e.target.value;put('sq-cfg',cfg)});
+$('bmenu').onclick=()=>menu(true);$('presume').onclick=()=>menu(false);
+$('pquit').onclick=()=>{menu(false);saved=null;put('sq-game',null);go('home')};
+$('pskip').onclick=()=>{menu(false);if(S.ph==='q'||S.ph==='steal'){const c=S.q.cat;ask(c)}else newEst()};
+const lab=()=>$('bsnd').textContent='Suoni: '+(cfg.snd?'sì':'no');lab();
+$('bsnd').onclick=()=>{cfg.snd=cfg.snd?0:1;put('sq-cfg',cfg);lab();snd('ok')};
+if(!document.fullscreenEnabled)$('bfull').style.display='none';
+$('bfull').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{$('bfull').style.display='none'})};
+
+// Telecomando: frecce, OK, numeri, Indietro (461 sui TV LG)
+function move(dx,dy){const root=pop.className?pop:document,L=Array.prototype.filter.call(root.querySelectorAll('button:not([disabled]),input'),b=>b.offsetParent),c=document.activeElement;
+if(L.indexOf(c)<0){if(L[0])L[0].focus();return}
+const a=c.getBoundingClientRect();let best=null,bs=1e9;
+L.forEach(b=>{if(b===c)return;const r=b.getBoundingClientRect();
+const main=dx?(dx>0?r.left-a.right:a.left-r.right):(dy>0?r.top-a.bottom:a.top-r.bottom);if(main<-6)return;
+const gap=dx?Math.max(0,r.top-a.bottom,a.top-r.bottom):Math.max(0,r.left-a.right,a.left-r.right),off=dx?Math.abs(r.top+r.height/2-a.top-a.height/2):Math.abs(r.left+r.width/2-a.left-a.width/2);
+if(dx&&gap>0)return;const s=main+gap*2+off*.3;if(s<bs){bs=s;best=b}});
+if(best){best.focus();best.scrollIntoView({block:'nearest'})}}
+document.addEventListener('keydown',e=>{const k=e.keyCode,inp=e.target.tagName==='INPUT';
+if(k>=37&&k<=40){if(inp&&(k===37||k===39)&&e.target.value)return;e.preventDefault();return move(k===37?-1:k===39?1:0,k===38?-1:k===40?1:0)}
+if(k===13&&e.repeat)return e.preventDefault();
+if(inp){if(k===13){e.preventDefault();e.target.blur();const g=main.querySelector('.go');if(g)g.focus()}return}
+if(k===461||k===27){if(S.ph!=='home'&&S.ph!=='end'){e.preventDefault();menu(!pop.className)}return}
+if(S.ph==='est'&&!pop.className){const d=k>=48&&k<=57?k-48:k>=96&&k<=105?k-96:-1;if(d>=0){key(String(d));e.preventDefault()}else if(k===8){key('<');e.preventDefault()}}});
+
+const boot=d=>{if(d&&d.S&&V[d.S.ph])S=d.S;render()};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({S:S}));
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>
