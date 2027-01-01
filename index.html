@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Party games</title>
-<meta name="description" content="Giochi da fare insieme davanti alla TV: Serata quiz, Chi di noi, Disegna e indovina, Gran Derby, Tombola, Luna Park.">
+<meta name="description" content="Giochi da fare insieme davanti alla TV: Serata quiz, Chi di noi, Disegna e indovina, Gran Derby, Tombola, Luna Park, Battaglia navale.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}html{height:100%;font-size:16px}
@@ -8,28 +8,29 @@ body{margin:0;min-height:100%;display:grid;grid-template-rows:auto 1fr auto;colo
 h1,h2{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}p{margin:0}
 header{padding:2.2rem 4vw 1rem;text-align:center}h1{font-size:4.2rem;color:#a3143f}header p{font-size:1.3rem;margin-top:.3rem}
 #top{position:absolute;top:.8rem;right:4vw}button{font:inherit;border:0;border-radius:.8rem;background:#a3143f;color:#fff0e4;min-height:44px;padding:.4rem 1rem;cursor:pointer}
-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;padding:.6rem 4vw 1.4rem;align-content:center;width:100%;max-width:100rem;margin:0 auto}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3rem 1.4rem;padding:.6rem 4vw 1.4rem;align-content:center;width:100%;max-width:100rem;margin:0 auto}
 a{display:block;text-decoration:none;color:#fff0e4;border-radius:1.4rem;overflow:hidden;transition:transform .15s;box-shadow:0 .5rem 0 #0003}
 a svg{display:block;width:100%}a div{padding:.9rem 1.1rem 1.3rem}a h2{font-size:1.75rem}a p{font-size:1.1rem;margin-top:.35rem}
 a:focus,button:focus{outline:.4rem solid #fff;outline-offset:.2rem}a:focus{transform:translateY(-.5rem) scale(1.03)}
 footer{background:linear-gradient(#0000 55%,#a3143f 55%);display:flex;justify-content:center;gap:1.6rem;padding:0 4vw .8rem}footer svg{width:5.4rem;max-width:12vw}
 footer svg:nth-child(2n){animation:h .7s ease-in-out infinite alternate}@keyframes h{to{transform:translateY(-.6rem)}}
-@media(min-width:900px) and (orientation:landscape){html{font-size:max(9px,min(1.5vw,2.15vh))}button{min-height:2.2rem;font-size:.95rem}header{padding-top:1.6rem}a{display:grid;grid-template-columns:54% minmax(0,1fr)}a svg{height:100%;min-height:11.5rem}a div{align-self:center;padding:1rem 1.1rem}}
+@media(min-width:900px) and (orientation:landscape){html{font-size:max(9px,min(1.5vw,2.15vh))}button{min-height:2.2rem;font-size:.95rem}header{padding:1.1rem 4vw .5rem}h1{font-size:3.4rem}main{padding-bottom:1.1rem}a svg{height:9.6rem}a div{padding:.55rem 1rem .7rem}a h2{font-size:1.6rem;white-space:nowrap}a p{font-size:1rem;margin-top:.15rem;white-space:nowrap}footer svg{width:3.6rem}}
 @media(max-width:899px){h1{font-size:2.6rem;margin-top:2.4rem}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}a h2{font-size:1.3rem}a p{font-size:.95rem}a div{padding:.6rem .8rem .9rem}}
 @media(max-width:380px){main{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><h1>Party games</h1><p>A cosa giochiamo stasera?</p><nav id="top"><button id="bfull">Schermo intero</button></nav></header>
 <main id="g">
-<a href="quiz/" style="background:#7a1030"><svg id="a0" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><h2>Serata quiz</h2><p>Ruota, foto, musica e stime.</p><p>Da 2 a 6, basta il telecomando</p></div></a>
-<a href="chi/" style="background:#0b5563"><svg id="a1" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><h2>Chi di noi...?</h2><p>Voto segreto e premi buffi.</p><p>Da 3 a 10, con i telefoni</p></div></a>
-<a href="disegna/" style="background:#1d47a0"><svg id="a2" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><h2>Disegna e indovina</h2><p>Uno disegna, gli altri scrivono.</p><p>Da 3 a 10, con i telefoni</p></div></a>
-<a href="derby/" style="background:#14572f"><svg id="a3" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><h2>Gran Derby</h2><p>La corsa dei cavalli del luna park.</p><p>Da 1 a 8, con i telefoni</p></div></a>
-<a href="tombola/" style="background:#a83c12"><svg id="a4" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><h2>Tombola</h2><p>Tabellone in TV, cartelle in mano.</p><p>Da 1 a 10, con i telefoni</p></div></a>
-<a href="lunapark/" style="background:#4b2a86"><svg id="a5" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><h2>Luna Park</h2><p>Butta giù i barattoli con la palla.</p><p>Da 1 a 8, con i telefoni</p></div></a>
+<a href="quiz/" style="background:#7a1030"><svg id="a0" viewBox="0 0 240 160" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><div><h2>Serata quiz</h2><p>Ruota, foto, musica e stime.</p><p>Da 2 a 6, basta il telecomando</p></div></a>
+<a href="chi/" style="background:#0b5563"><svg id="a1" viewBox="0 0 240 160" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><div><h2>Chi di noi...?</h2><p>Voto segreto e premi buffi.</p><p>Da 3 a 10, con i telefoni</p></div></a>
+<a href="disegna/" style="background:#1d47a0"><svg id="a2" viewBox="0 0 240 160" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><div><h2>Disegna e indovina</h2><p>Uno disegna, gli altri scrivono.</p><p>Da 3 a 10, con i telefoni</p></div></a>
+<a href="derby/" style="background:#14572f"><svg id="a3" viewBox="0 0 240 160" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><div><h2>Gran Derby</h2><p>La corsa dei cavalli a palline.</p><p>Da 1 a 8, con i telefoni</p></div></a>
+<a href="tombola/" style="background:#a83c12"><svg id="a4" viewBox="0 0 240 160" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><div><h2>Tombola</h2><p>Cartelle sul telefono, voce in TV.</p><p>Da 1 a 10, con i telefoni</p></div></a>
+<a href="lunapark/" style="background:#4b2a86"><svg id="a5" viewBox="0 0 240 160" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><div><h2>Luna Park</h2><p>Barattoli e tiro a segno.</p><p>Da 1 a 8, con i telefoni</p></div></a>
+<a href="navale/" style="background:#173a5e"><svg id="a6" viewBox="0 0 240 160" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><div><h2>Battaglia navale</h2><p>Flotte segrete e salve insieme.</p><p>Da 1 a 6, con i telefoni</p></div></a>
 </main>
 <footer id="f" aria-hidden="true"></footer>
-<script src="chi/comune.js?v=2"></script><script src="derby/cavallo.js?v=1"></script>
+<script src="chi/comune.js?v=2"></script><script src="derby/cavallo.js?v=1"></script><script src="navale/mare.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),A=Array.from(document.querySelectorAll('main a')),dentro=(s,x,y,w)=>s.replace('<svg','<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+w*1.08+'"');
@@ -40,6 +41,7 @@ $('a2').innerHTML='<rect width="240" height="160" fill="#2656bd"/><rect x="28" y
 $('a3').innerHTML='<rect width="240" height="160" fill="#e9855a"/><path d="M150 96V60H222V96Z" fill="#fff0e4"/><path d="M150 96V60H168V96ZM186 96V60H204V96Z" fill="#d9412f"/><path d="M142 62L186 22L230 62Z" fill="#d9412f"/><rect y="94" width="240" height="66" fill="#c78d4c"/><path d="M0 97H240" stroke="#fff0e4" stroke-width="5"/>'+cavallo(1,1,2).replace('<svg','<svg x="16" y="22" width="176" height="130"');
 $('a4').innerHTML='<rect width="240" height="160" fill="#bb4a1a"/><g transform="translate(20 70) rotate(-5)"><rect width="164" height="70" rx="8" fill="#2e7d4a"/>'+[[0,7],[2,25],[5,58],[1,14],[3,33],[7,77],[0,9],[4,48],[6,62]].map((v,i)=>{const x=7+v[0]*18.9,y=7+Math.floor(i/3)*19;return '<rect x="'+x+'" y="'+y+'" width="17" height="17" rx="3" fill="#fff8ec"/>'+(i%4===1?'<circle cx="'+(x+8.5)+'" cy="'+(y+8.5)+'" r="7" fill="#ffa53a"/>':'')+'<text x="'+(x+8.5)+'" y="'+(y+13)+'" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#3a1404">'+v[1]+'</text>'}).join('')+'</g><circle cx="74" cy="40" r="28" fill="#ffd23f"/><circle cx="74" cy="40" r="20" fill="#fff0e4"/><text x="74" y="50" text-anchor="middle" font-family="Lilita One,Impact,sans-serif" font-size="27" fill="#3a1404">90</text>'+dentro(pet(2,'joy'),160,50,74);
 $('a5').innerHTML='<rect width="240" height="160" fill="#6a42b3"/>'+[0,1,2,3,4,5,6,7,8].map(i=>'<path d="M'+i*27+' 0h27v14a13.500 13.500 0 0 1 -27 0Z" fill="'+(i%2?'#fff0e4':'#e2452f')+'"/>').join('')+'<rect x="52" y="132" width="116" height="9" fill="#c98645"/>'+[[65,98,0],[95,98,1],[125,98,2],[80,64,1],[146,50,0,28]].map(c=>'<g transform="translate('+c[0]+' '+c[1]+') rotate('+(c[3]||0)+' 13 17)"><rect width="27" height="34" rx="2" fill="'+['#e2452f','#2c9f9c','#3f74d8'][c[2]]+'"/><rect y="11" width="27" height="11" fill="'+['#fff0e4','#ffd23f','#fff0e4'][c[2]]+'"/><path d="M0 1.500H27M0 32.500H27" stroke="#c9ced8" stroke-width="3"/></g>').join('')+'<circle cx="130" cy="74" r="13" fill="#b3261a"/><circle cx="127" cy="70" r="9" fill="#ff8a6b"/><circle cx="124" cy="67" r="3.500" fill="#fff"/>'+dentro(pet(6,'joy'),176,74,58);
+$('a6').innerHTML='<rect width="240" height="160" fill="#1f6fb0"/>'+Array.from({length:24},(x,i)=>(i+Math.floor(i/6))%2?'<rect x="'+i%6*40+'" y="'+Math.floor(i/6)*40+'" width="40" height="40" fill="#2a7dc0"/>':'').join('')+'<g transform="scale(4)">'+nave([0.2,1,3,0],0)+nave([3.6,2.1,2,0],1)+'</g><g fill="#ff5d3a"><circle cx="164" cy="104" r="10"/><circle cx="204" cy="104" r="10"/></g><g fill="#ffd23f"><circle cx="164" cy="104" r="5"/><circle cx="204" cy="104" r="5"/></g><g fill="#bfe3ff"><circle cx="100" cy="100" r="8"/><circle cx="60" cy="100" r="8"/><circle cx="140" cy="60" r="8"/></g>'+dentro(pet(1,'joy'),168,22,58);
 $('f').innerHTML=[0,1,2,3,4,5,6,7].map(i=>pet(i,i%3?'':'joy')).join('');
 let u=0;try{u=+localStorage.getItem('pg-ultimo')||0}catch(e){}A.forEach((a,i)=>a.addEventListener('click',()=>{try{localStorage.setItem('pg-ultimo',i)}catch(e){}}));(A[u]||A[0]).focus({preventScroll:true});
 const F=$('bfull');if(!document.fullscreenEnabled)F.style.display='none';F.onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{F.style.display='none'})};

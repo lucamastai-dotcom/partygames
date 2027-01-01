@@ -1,0 +1,14 @@
+// Tiro a segno: dalla stessa parola nascono gli stessi bersagli su TV e telefoni. Scena 100 x 150, secondi dall'inizio
+const DUR=40,COR=[31,69,107],VAL=[1,2,5,-3,2],RAG=[8,7,5.5,7,7];
+function sagome(q,l){let s=7;for(let i=0;i<q.length;i++)s=(Math.imul(s,31)+q.charCodeAt(i))|0;const R=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296},o=[],m=1+.18*l;
+COR.forEach((y,i)=>{for(let t=-4+i*.5;t<DUR-1;t+=(.95+R()*.95)/(1+.1*l)){const r=R(),k=r<.5?0:r<.73?1:r<.82?2:3;o.push({t:t,y:y,d:i%2?-1:1,v:[23,29,48,25][k]*m*(.9+R()*.2),k:k})}});
+for(let t=2;t<DUR-3;t+=2.8+R()*2)o.push({t:t,x:12+R()*76,v:(30+R()*12)*m,k:4,c:Math.floor(R()*4)});return o}
+function dove(e,T){const d=T-e.t;if(d<0)return null;if(e.k===4){const y=162-e.v*d;return y<-12?null:{x:e.x+Math.sin(d*2.2)*4,y:y}}const x=e.d>0?-10+e.v*d:110-e.v*d;return x<-11||x>111?null:{x:x,y:e.y+Math.sin(d*3+e.t)*1.6}}
+// Sagome disegnate attorno a 0,0
+function sagoma(x,e,a,b,z){x.save();x.translate(a,b);x.scale(z*(e.d<0?-1:1),z);const C=(p,q,r,f,ry)=>{x.fillStyle=f;x.beginPath();x.ellipse(p,q,r,ry||r,0,0,7);x.fill()};
+if(e.k!==4){x.fillStyle='#8a5a2c';x.fillRect(-.8,4,1.6,14)}
+if(e.k===0||e.k===2){const g=e.k===2,s=g?.78:1;x.scale(s,s);const f=g?'#fff3b0':'#ffd23f',h=g?'#e0a800':'#eda921';x.fillStyle=f;x.beginPath();x.moveTo(-9,-1);x.quadraticCurveTo(-4,3,0,-1);x.lineTo(8,-1);x.quadraticCurveTo(8,7.500,0,7.500);x.quadraticCurveTo(-8,7.500,-9,-1);x.fill();C(4.5,-4,4.600,f);C(-1,3,4,h,2.400);C(5.800,-5,.9,'#111');x.fillStyle='#ff7a1a';x.beginPath();x.moveTo(8.500,-4.800);x.lineTo(12.500,-3.400);x.lineTo(8.300,-2);x.fill();if(g){x.fillStyle='#c98a00';x.beginPath();x.moveTo(1.500,-7.500);x.lineTo(1,-12);x.lineTo(3.200,-9.800);x.lineTo(4.800,-12.500);x.lineTo(6.200,-9.800);x.lineTo(8.400,-11.600);x.lineTo(7.600,-7.300);x.fill()}}
+else if(e.k===1){C(0,0,7,'#fff0e4');C(0,0,5.600,'#e2452f');C(0,0,3.700,'#fff0e4');C(0,0,1.900,'#e2452f')}
+else if(e.k===3){C(0,1,6.300,'#20222b');C(-2,-1.500,1.700,'#6d7285');x.strokeStyle='#c9a26b';x.lineWidth=1.200;x.beginPath();x.moveTo(1.500,-5);x.quadraticCurveTo(3,-9,6,-8.500);x.stroke();C(6.500,-8.700,1.700,'#ff7a1a');C(6.500,-8.700,.8,'#fff3b0');x.scale(e.d<0?-1:1,1);x.fillStyle='#ff8a8a';x.font='700 5px Arial,sans-serif';x.textAlign='center';x.fillText('-3',0,3.500)}
+else{const f=['#ff5d73','#35c9c4','#ff9ac1','#a5d64a'][e.c];x.strokeStyle='#fff8';x.lineWidth=.5;x.beginPath();x.moveTo(0,8);x.quadraticCurveTo(2,13,0,19);x.stroke();C(0,0,6.300,f,7.800);C(-2.200,-3,1.500,'#fff9',2.400);x.fillStyle=f;x.beginPath();x.moveTo(-1.500,9.300);x.lineTo(1.500,9.300);x.lineTo(0,7);x.fill()}x.restore()}
+function onde(x,y,a,b,T,i){x.fillStyle=['#2d6fb8','#2560a5','#1d5192'][i];x.beginPath();x.moveTo(a,y+40);for(let p=a;p<=b;p+=4)x.lineTo(p,y+Math.sin(p*.28+T*(i%2?-1.5:1.5)+i)*1.5);x.lineTo(b,y+40);x.fill()}
