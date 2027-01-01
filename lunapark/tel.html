@@ -20,7 +20,7 @@ body{overscroll-behavior:none}body.gio{overflow:hidden;position:fixed;inset:0;wi
 #g canvas{display:block;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:16px;height:min(calc(100dvh - 116px),calc((100vw - 24px)*1.5));aspect-ratio:2/3}
 .cor{display:flex;align-items:center;justify-content:space-between;gap:10px}.pal i{display:inline-block;width:24px;height:24px;border-radius:50%;margin-left:6px;background:radial-gradient(circle at 35% 30%,#fff,#ff8a6b 35%,#b3261a)}#hh{min-height:1.4em}
 </style></head><body><div id="app"><header id="bar"></header><main id="m"></main></div>
-<script src="../chi/mqtt.min.js"></script><script src="../chi/comune.js?v=2"></script><script src="barattoli.js?v=1"></script>
+<script src="../chi/mqtt.min.js"></script><script src="../chi/comune.js?v=2"></script><script src="barattoli.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m');let me=get('cn-me',null)||{id:rnd(12,'abcdefghijkmnpqrstuvwxyz23456789'),n:''},code=(location.hash.slice(1).toUpperCase().match(/^[A-Z0-9]{6}$/)||[''])[0],st=null,net=null,up=0,last=0,born=0,key='',wl=null,inn=false;put('cn-me',me);
